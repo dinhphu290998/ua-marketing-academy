@@ -15741,11 +15741,11 @@ function metaSetPreviewFormat(format) {
     }
 }
 
-let metaLikeCountNum = 14200;
+let metaLikeCountNum = 14280;
 function metaLikeReels() {
     metaLikeCountNum += 1;
     const countEl = document.getElementById('metaReelsLikeCount');
-    if (countEl) countEl.innerText = (metaLikeCountNum / 1000).toFixed(1) + 'K';
+    if (countEl) countEl.innerText = metaLikeCountNum.toLocaleString();
     const heart = document.getElementById('metaReelsHeart');
     if (heart) {
         heart.classList.add('scale-125');
@@ -16175,11 +16175,11 @@ function ttUpdatePreview() {
     if (ctaEl) ctaEl.innerText = cta;
 }
 
-let ttLikeCountNum = 28400;
+let ttLikeCountNum = 28419;
 function ttLikeAction() {
     ttLikeCountNum += 1;
     const el = document.getElementById('ttLikeCount');
-    if (el) el.innerText = (ttLikeCountNum / 1000).toFixed(1) + 'K';
+    if (el) el.innerText = ttLikeCountNum.toLocaleString();
     const heart = document.getElementById('ttHeartIcon');
     if (heart) {
         heart.classList.add('scale-125');
