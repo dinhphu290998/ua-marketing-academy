@@ -411,7 +411,7 @@
                                     Bỏ bản nháp
                                 </button>
                                 <!-- REVIEW AND PUBLISH (Blue Button from Screenshot) -->
-                                <button onclick="metaOpenCreateModal()" class="px-4 py-1.5 rounded-lg bg-[#1877f2] hover:bg-blue-600 text-white font-bold text-xs transition cursor-pointer shadow-xs flex items-center gap-1.5">
+                                <button onclick="metaOpenObjectiveModal()" class="px-4 py-1.5 rounded-lg bg-[#1877f2] hover:bg-blue-600 text-white font-bold text-xs transition cursor-pointer shadow-xs flex items-center gap-1.5">
                                     <span id="metaReviewPublishBadge">Xem lại và đăng (5)</span>
                                 </button>
                                 <!-- Three dots -->
@@ -770,6 +770,11 @@
                                         <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 text-blue-900 text-[11px] leading-relaxed">
                                             💡 <b>Chiến dịch Advantage+ App:</b> Tự động phân phối creative trên Facebook Feed, Instagram Reels, Messenger và Audience Network để đạt CPI thấp nhất.
                                         </div>
+                                        <div class="pt-3 border-t border-slate-100 flex justify-end">
+                                            <button onclick="metaWizardSetStep(2)" class="px-5 py-2 rounded-lg bg-[#1877f2] hover:bg-blue-600 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs transition">
+                                                <span>Tiếp tục (Nhóm QC)</span> <span>→</span>
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -823,6 +828,14 @@
                                         </div>
                                         <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[11px] leading-relaxed">
                                             ⚠️ <b>Học máy Meta (Learning Phase):</b> Cần đạt 50 chuyển đổi/tuần để thoát giai đoạn học hỏi. Với ngân sách $80/ngày và CPI ~$0.24, bạn sẽ đạt ~330 cài đặt/ngày (thoát học máy trong 24h).
+                                        </div>
+                                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                                            <button onclick="metaWizardSetStep(1)" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs cursor-pointer transition">
+                                                ← Quay lại (Chiến dịch)
+                                            </button>
+                                            <button onclick="metaWizardSetStep(3)" class="px-5 py-2 rounded-lg bg-[#1877f2] hover:bg-blue-600 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs transition">
+                                                <span>Tiếp tục (Quảng cáo & Creative)</span> <span>→</span>
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
@@ -1228,11 +1241,26 @@
                                 <span>Tiêu đề quảng cáo (Tối đa 5 dòng, 30 ký tự/dòng):</span>
                                 <span class="text-[10px] text-indigo-600 font-mono">Đã nhập 5/5</span>
                             </div>
-                            <input type="text" id="gadsWH1" value="Tăng Tốc Điện Thoại Ngay" maxlength="30" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
-                            <input type="text" id="gadsWH2" value="Dọn Rác & Bộ Nhớ 1 Chạm" maxlength="30" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
-                            <input type="text" id="gadsWH3" value="Tiết Kiệm Pin Siêu Cấp" maxlength="30" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
-                            <input type="text" id="gadsWH4" value="Quét Virus Bảo Mật Cao" maxlength="30" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
-                            <input type="text" id="gadsWH5" value="Trải Nghiệm Mượt Mà 100%" maxlength="30" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
+                            <div class="relative">
+                                <input type="text" id="gadsWH1" value="Tăng Tốc Điện Thoại Ngay" maxlength="30" class="w-full p-2 pr-12 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
+                                <span id="gadsWH1_cnt" class="absolute right-2.5 top-2 text-[10px] text-slate-400 font-mono">24/30</span>
+                            </div>
+                            <div class="relative">
+                                <input type="text" id="gadsWH2" value="Dọn Rác & Bộ Nhớ 1 Chạm" maxlength="30" class="w-full p-2 pr-12 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
+                                <span id="gadsWH2_cnt" class="absolute right-2.5 top-2 text-[10px] text-slate-400 font-mono">24/30</span>
+                            </div>
+                            <div class="relative">
+                                <input type="text" id="gadsWH3" value="Tiết Kiệm Pin Siêu Cấp" maxlength="30" class="w-full p-2 pr-12 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
+                                <span id="gadsWH3_cnt" class="absolute right-2.5 top-2 text-[10px] text-slate-400 font-mono">22/30</span>
+                            </div>
+                            <div class="relative">
+                                <input type="text" id="gadsWH4" value="Quét Virus Bảo Mật Cao" maxlength="30" class="w-full p-2 pr-12 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
+                                <span id="gadsWH4_cnt" class="absolute right-2.5 top-2 text-[10px] text-slate-400 font-mono">22/30</span>
+                            </div>
+                            <div class="relative">
+                                <input type="text" id="gadsWH5" value="Trải Nghiệm Mượt Mà 100%" maxlength="30" class="w-full p-2 pr-12 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
+                                <span id="gadsWH5_cnt" class="absolute right-2.5 top-2 text-[10px] text-slate-400 font-mono">24/30</span>
+                            </div>
                         </div>
 
                         <div class="space-y-2 pt-2 border-t border-slate-100">
@@ -1240,11 +1268,26 @@
                                 <span>Mô tả quảng cáo (Tối đa 5 dòng, 90 ký tự/dòng):</span>
                                 <span class="text-[10px] text-indigo-600 font-mono">Đã nhập 5/5</span>
                             </div>
-                            <input type="text" id="gadsWD1" value="Ứng dụng dọn dẹp hàng đầu giúp điện thoại chạy nhanh như mới mua. Tải ngay!" maxlength="90" class="w-full p-2 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
-                            <input type="text" id="gadsWD2" value="Giải phóng dung lượng bộ nhớ tức thì, xóa sạch file rác và tối ưu RAM chỉ với 1 chạm." maxlength="90" class="w-full p-2 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
-                            <input type="text" id="gadsWD3" value="Hơn 5 triệu người dùng toàn cầu tin dùng. Đạt 4.8 sao trên Google Play Store." maxlength="90" class="w-full p-2 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
-                            <input type="text" id="gadsWD4" value="Bảo vệ màng loa bằng tần số âm thanh 165Hz đẩy nước và bụi bẩn siêu sạch." maxlength="90" class="w-full p-2 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
-                            <input type="text" id="gadsWD5" value="Kéo dài thời lượng pin và duy trì hiệu suất mượt mà 24/7 cho thiết bị Android." maxlength="90" class="w-full p-2 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
+                            <div class="relative">
+                                <input type="text" id="gadsWD1" value="Ứng dụng dọn dẹp hàng đầu giúp điện thoại chạy nhanh như mới mua. Tải ngay!" maxlength="90" class="w-full p-2 pr-12 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
+                                <span id="gadsWD1_cnt" class="absolute right-2.5 top-2 text-[10px] text-slate-400 font-mono">73/90</span>
+                            </div>
+                            <div class="relative">
+                                <input type="text" id="gadsWD2" value="Giải phóng dung lượng bộ nhớ tức thì, xóa sạch file rác và tối ưu RAM chỉ với 1 chạm." maxlength="90" class="w-full p-2 pr-12 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
+                                <span id="gadsWD2_cnt" class="absolute right-2.5 top-2 text-[10px] text-slate-400 font-mono">85/90</span>
+                            </div>
+                            <div class="relative">
+                                <input type="text" id="gadsWD3" value="Hơn 5 triệu người dùng toàn cầu tin dùng. Đạt 4.8 sao trên Google Play Store." maxlength="90" class="w-full p-2 pr-12 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
+                                <span id="gadsWD3_cnt" class="absolute right-2.5 top-2 text-[10px] text-slate-400 font-mono">76/90</span>
+                            </div>
+                            <div class="relative">
+                                <input type="text" id="gadsWD4" value="Bảo vệ màng loa bằng tần số âm thanh 165Hz đẩy nước và bụi bẩn siêu sạch." maxlength="90" class="w-full p-2 pr-12 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
+                                <span id="gadsWD4_cnt" class="absolute right-2.5 top-2 text-[10px] text-slate-400 font-mono">75/90</span>
+                            </div>
+                            <div class="relative">
+                                <input type="text" id="gadsWD5" value="Kéo dài thời lượng pin và duy trì hiệu suất mượt mà 24/7 cho thiết bị Android." maxlength="90" class="w-full p-2 pr-12 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
+                                <span id="gadsWD5_cnt" class="absolute right-2.5 top-2 text-[10px] text-slate-400 font-mono">78/90</span>
+                            </div>
                         </div>
 
                         <div class="space-y-2 pt-2 border-t border-slate-100">
@@ -17385,10 +17428,27 @@ function gadsWizardRecalcStrength() {
     const h1 = document.getElementById('gadsWH1')?.value.trim() || '';
     const h2 = document.getElementById('gadsWH2')?.value.trim() || '';
     const h3 = document.getElementById('gadsWH3')?.value.trim() || '';
+    const h4 = document.getElementById('gadsWH4')?.value.trim() || '';
+    const h5 = document.getElementById('gadsWH5')?.value.trim() || '';
     const d1 = document.getElementById('gadsWD1')?.value.trim() || '';
     const d2 = document.getElementById('gadsWD2')?.value.trim() || '';
+    const d3 = document.getElementById('gadsWD3')?.value.trim() || '';
+    const d4 = document.getElementById('gadsWD4')?.value.trim() || '';
+    const d5 = document.getElementById('gadsWD5')?.value.trim() || '';
     const vp = document.getElementById('gadsWVPort')?.value.trim() || '';
     const vl = document.getElementById('gadsWVLand')?.value.trim() || '';
+
+    // Update character counters
+    ['h1','h2','h3','h4','h5'].forEach((k, idx) => {
+        const input = document.getElementById(`gadsW${k.toUpperCase()}`);
+        const cnt = document.getElementById(`gadsW${k.toUpperCase()}_cnt`);
+        if (input && cnt) cnt.innerText = `${input.value.length}/30`;
+    });
+    ['d1','d2','d3','d4','d5'].forEach((k, idx) => {
+        const input = document.getElementById(`gadsW${k.toUpperCase()}`);
+        const cnt = document.getElementById(`gadsW${k.toUpperCase()}_cnt`);
+        if (input && cnt) cnt.innerText = `${input.value.length}/90`;
+    });
 
     let score = 0;
     if (h1) score += 20;
