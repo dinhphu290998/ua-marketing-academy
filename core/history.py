@@ -14,25 +14,35 @@ def _normalize(kw: str) -> str:
 
 def load_seen_keywords() -> Set[str]:
     """Loads set of previously discovered/analyzed keywords."""
-    if not os.path.exists(HISTORY_FILE):
-        return set()
+    path = HISTORY_FILE
+    if not os.path.exists(path):
+        tmp_path = os.path.join("/tmp", "seen_keywords.json")
+        if os.path.exists(tmp_path):
+            path = tmp_path
+        else:
+            return set()
     try:
-        with open(HISTORY_FILE, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
             if isinstance(data, list):
                 return set(_normalize(k) for k in data if k)
     except Exception as e:
-        print(f"Error loading seen keywords: {e}")
+        pass
     return set()
 
 def save_seen_keywords(seen: Set[str]) -> None:
     """Persists seen keywords to JSON file."""
-    os.makedirs(HISTORY_DIR, exist_ok=True)
     try:
+        os.makedirs(HISTORY_DIR, exist_ok=True)
         with open(HISTORY_FILE, "w", encoding="utf-8") as f:
             json.dump(sorted(list(seen)), f, ensure_ascii=False, indent=2)
     except Exception as e:
-        print(f"Error saving seen keywords: {e}")
+        try:
+            tmp_file = os.path.join("/tmp", "seen_keywords.json")
+            with open(tmp_file, "w", encoding="utf-8") as f:
+                json.dump(sorted(list(seen)), f, ensure_ascii=False, indent=2)
+        except Exception:
+            pass
 
 def mark_keywords_as_seen(keywords: List[str]) -> None:
     """Adds a list of keywords to seen history."""

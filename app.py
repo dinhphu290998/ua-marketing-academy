@@ -31,9 +31,17 @@ class AnalyzeSingleRequest(BaseModel):
 @app.get("/", response_class=HTMLResponse)
 async def serve_dashboard():
     """Serves the single-page application dashboard."""
-    if os.path.exists(TEMPLATE_FILE):
-        with open(TEMPLATE_FILE, "r", encoding="utf-8") as f:
-            return f.read()
+    for p in [
+        TEMPLATE_FILE,
+        os.path.join(os.getcwd(), "public", "index.html"),
+        os.path.join(os.getcwd(), "index.html"),
+        os.path.join(CURRENT_DIR, "index.html"),
+        os.path.join(CURRENT_DIR, "public", "index.html"),
+        os.path.join(CURRENT_DIR, "templates", "index.html")
+    ]:
+        if p and os.path.exists(p):
+            with open(p, "r", encoding="utf-8") as f:
+                return f.read()
     return "<h1>Template not found!</h1>"
 
 @app.get("/api/v1/meta")
