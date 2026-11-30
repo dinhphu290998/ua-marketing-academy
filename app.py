@@ -47,17 +47,25 @@ async def serve_dashboard():
 @app.get("/api/v1/meta")
 async def get_metadata():
     """Returns supported markets and niche categories."""
+    try:
+        count = get_seen_count()
+    except Exception:
+        count = 0
     return {
         "markets": SUPPORTED_MARKETS,
         "niches": NICHE_CATEGORIES,
-        "history_count": get_seen_count()
+        "history_count": count
     }
 
 @app.get("/api/v1/history-stats")
 async def get_history_stats():
     """Returns the total number of unique keywords discovered so far."""
+    try:
+        count = get_seen_count()
+    except Exception:
+        count = 0
     return {
-        "total_seen": get_seen_count()
+        "total_seen": count
     }
 
 @app.post("/api/v1/clear-history")
