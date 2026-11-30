@@ -1,4 +1,5 @@
 {
+  "name": "ua-marketing-academy",
   "builds": [
     {
       "src": "api/index.py",
