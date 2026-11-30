@@ -485,7 +485,7 @@
                             <!-- Left Action Buttons -->
                             <div class="flex items-center gap-2">
                                 <!-- SIGNATURE GREEN "+ TẠO" BUTTON -->
-                                <button onclick="metaOpenCreateModal()" class="px-4 py-1.5 rounded bg-[#00a400] hover:bg-[#008a00] text-white font-bold text-xs transition cursor-pointer shadow-xs flex items-center gap-1.5">
+                                <button onclick="metaOpenObjectiveModal()" class="px-4 py-1.5 rounded bg-[#00a400] hover:bg-[#008a00] text-white font-bold text-xs transition cursor-pointer shadow-xs flex items-center gap-1.5">
                                     <span class="text-sm leading-none font-black">+</span> <span>Tạo</span>
                                 </button>
                                 <button onclick="metaDuplicateSelected()" class="px-3 py-1.5 rounded border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium cursor-pointer flex items-center gap-1">
@@ -557,7 +557,140 @@
                 </div>
 
                 <!-- 2. AUTHENTIC 3-LEVEL META CAMPAIGN CREATION MODAL / CANVAS (OPENS WHEN CLICKING "+ TẠO") -->
-                <div id="metaCreateModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-4">
+                
+<!-- ================= MODAL: META CHỌN MỤC TIÊU CHIẾN DỊCH (STEP 0) ================= -->
+<div id="metaObjectiveModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-150">
+    <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-slate-300">
+        <!-- Header -->
+        <div class="h-13 px-5 bg-white border-b border-slate-200 flex items-center justify-between flex-shrink-0">
+            <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded bg-[#1877f2] text-white flex items-center justify-center text-xs font-black">f</span>
+                <div>
+                    <h3 class="font-extrabold text-slate-900 text-sm">Tạo chiến dịch mới</h3>
+                    <p class="text-[11px] text-slate-500">Chọn mục tiêu phù hợp nhất với kết quả kinh doanh của bạn</p>
+                </div>
+            </div>
+            <button onclick="metaCloseObjectiveModal()" class="p-1.5 text-slate-400 hover:text-slate-800 rounded-lg cursor-pointer text-sm">✕</button>
+        </div>
+
+        <!-- Body: 6 Meta Objectives -->
+        <div class="flex-1 p-5 overflow-y-auto space-y-4 text-xs custom-scrollbar">
+            <div class="font-bold text-slate-800 text-xs uppercase tracking-wide">Chọn mục tiêu chiến dịch:</div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="metaObjectiveCardsContainer">
+                <!-- 1. Mức độ nhận biết -->
+                <label class="p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white cursor-pointer transition flex items-start gap-3 relative" onclick="metaSelectObjective('awareness')">
+                    <input type="radio" name="meta_obj" value="awareness" class="mt-1 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                            <span>📢</span> <span>Mức độ nhận biết</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Phù hợp với: Phạm vi tiếp cận, Nhận thức thương hiệu, Lượt xem video.</p>
+                    </div>
+                </label>
+
+                <!-- 2. Lưu lượng truy cập -->
+                <label class="p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white cursor-pointer transition flex items-start gap-3 relative" onclick="metaSelectObjective('traffic')">
+                    <input type="radio" name="meta_obj" value="traffic" class="mt-1 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                            <span>🔗</span> <span>Lưu lượng truy cập</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Phù hợp với: Lượt nhấp liên kết, Lượt xem trang đích, Tin nhắn.</p>
+                    </div>
+                </label>
+
+                <!-- 3. Lượt tương tác -->
+                <label class="p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white cursor-pointer transition flex items-start gap-3 relative" onclick="metaSelectObjective('engagement')">
+                    <input type="radio" name="meta_obj" value="engagement" class="mt-1 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                            <span>💬</span> <span>Lượt tương tác</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Phù hợp với: Messenger, Instagram, Lượt xem video, Tương tác bài viết.</p>
+                    </div>
+                </label>
+
+                <!-- 4. Khách hàng tiềm năng -->
+                <label class="p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white cursor-pointer transition flex items-start gap-3 relative" onclick="metaSelectObjective('leads')">
+                    <input type="radio" name="meta_obj" value="leads" class="mt-1 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                            <span>📋</span> <span>Khách hàng tiềm năng</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Phù hợp với: Biểu mẫu phản hồi nhanh (Instant Forms), Cuộc gọi.</p>
+                    </div>
+                </label>
+
+                <!-- 5. QUẢNG BÁ ỨNG DỤNG (CHỌN MẶC ĐỊNH) -->
+                <label class="p-3.5 rounded-xl border-2 border-blue-600 bg-blue-50/60 cursor-pointer transition flex items-start gap-3 relative shadow-xs col-span-1 sm:col-span-2" onclick="metaSelectObjective('app_promotion')">
+                    <input type="radio" name="meta_obj" value="app_promotion" checked class="mt-1 text-blue-600 focus:ring-blue-500">
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between">
+                            <div class="font-bold text-blue-950 flex items-center gap-1.5 text-xs">
+                                <span>📲</span> <span>Quảng bá ứng dụng (App Promotion)</span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-600 text-white uppercase tracking-wider">Khuyên dùng cho Mobile UA</span>
+                        </div>
+                        <p class="text-[11px] text-blue-900 mt-1">Tìm những người mới sẽ cài đặt ứng dụng của bạn và tiếp tục sử dụng ứng dụng.</p>
+                        <div class="mt-2 text-[10px] text-blue-700 font-semibold flex items-center gap-3">
+                            <span>✓ Lượt cài đặt ứng dụng (Installs)</span>
+                            <span>✓ Sự kiện trong ứng dụng (AEO)</span>
+                            <span>✓ Giá trị tối đa (VO)</span>
+                        </div>
+                    </div>
+                </label>
+
+                <!-- 6. Doanh số -->
+                <label class="p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white cursor-pointer transition flex items-start gap-3 relative col-span-1 sm:col-span-2" onclick="metaSelectObjective('sales')">
+                    <input type="radio" name="meta_obj" value="sales" class="mt-1 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                            <span>🛒</span> <span>Doanh số (Sales)</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Phù hợp với: Lượt chuyển đổi web, Doanh số theo danh mục, Mua hàng.</p>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Loại chiến dịch ứng dụng (App Campaign Type Selection) -->
+            <div id="metaAppCampaignTypeBox" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="font-bold text-slate-800 text-xs">Chọn loại chiến dịch ứng dụng:</div>
+                <div class="space-y-2.5">
+                    <label class="p-3 rounded-lg border-2 border-blue-500 bg-white flex items-start gap-3 cursor-pointer">
+                        <input type="radio" name="meta_app_type" value="aaa" checked class="mt-0.5 text-blue-600 focus:ring-blue-500">
+                        <div>
+                            <div class="font-bold text-slate-900 flex items-center gap-2">
+                                <span>⚡ Chiến dịch ứng dụng Advantage+ (AAA)</span>
+                                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800">Được đề xuất</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Tối đa hóa hiệu quả với tính năng tự động hóa do Meta AI hỗ trợ. Phân phối trên toàn bộ Instagram Reels, Facebook Feed và Audience Network với CPI tối ưu.</p>
+                        </div>
+                    </label>
+                    <label class="p-3 rounded-lg border border-slate-200 hover:border-slate-300 bg-white flex items-start gap-3 cursor-pointer">
+                        <input type="radio" name="meta_app_type" value="manual" class="mt-0.5 text-blue-600 focus:ring-blue-500">
+                        <div>
+                            <div class="font-bold text-slate-900">Chiến dịch ứng dụng thủ công (Manual App Ads)</div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Tự điều chỉnh thủ công từng nhóm quảng cáo, nhắm mục tiêu vị trí hiển thị, lịch trình và ngân sách.</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="h-14 px-5 bg-white border-t border-slate-200 flex items-center justify-between flex-shrink-0">
+            <button onclick="metaCloseObjectiveModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs transition cursor-pointer">
+                Hủy
+            </button>
+            <button onclick="metaConfirmObjective()" class="px-6 py-2 rounded-lg bg-[#1877f2] hover:bg-blue-600 text-white font-bold text-xs transition cursor-pointer shadow-md flex items-center gap-2">
+                <span>Tiếp tục</span> <span>→</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="metaCreateModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-4">
                     <div class="bg-white rounded-2xl w-full max-w-6xl h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-slate-300 animate-in fade-in zoom-in-95 duration-150">
                         <!-- Modal Header -->
                         <div class="h-12 px-5 bg-white border-b border-slate-200 flex items-center justify-between flex-shrink-0">
@@ -575,7 +708,10 @@
                         <div class="flex-1 flex overflow-hidden">
                             <!-- Left Pane: 3-Tier Campaign Tree -->
                             <div class="w-64 bg-[#f7f8fa] border-r border-slate-200 p-3 space-y-2 overflow-y-auto flex-shrink-0 text-xs">
-                                <div class="font-bold text-slate-500 uppercase tracking-wider text-[10px] px-2 mb-2">Cấu trúc chiến dịch</div>
+                                <div class="flex items-center justify-between px-2 mb-2">
+    <span class="font-bold text-slate-500 uppercase tracking-wider text-[10px]">Cấu trúc chiến dịch</span>
+    <button onclick="metaCloseCreateModal(); metaOpenObjectiveModal();" class="text-[10px] text-blue-600 hover:underline font-bold cursor-pointer">← Đổi mục tiêu</button>
+</div>
                                 <!-- Level 1: Campaign -->
                                 <button onclick="metaWizardSetStep(1)" id="metaTreeBtn1" class="w-full p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 font-bold flex items-center gap-2 cursor-pointer text-left transition">
                                     <span class="w-5 h-5 rounded bg-blue-600 text-white flex items-center justify-center text-[10px]">A</span>
@@ -817,7 +953,451 @@
         <div id="tabContent-gads-sim" class="hidden w-full space-y-5">
             
             <!-- ================= TAB 2: GOOGLE ADS CONSOLE SIMULATOR (ACi & ACe) ================= -->
-            <div id="fullscreen-gads" class="space-y-6">
+            
+<!-- ================= MODAL: GOOGLE ADS 5-STEP CAMPAIGN WIZARD ================= -->
+<div id="gadsCreateModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-150">
+    <div class="bg-white rounded-2xl w-full max-w-5xl h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-slate-300">
+        <!-- Header with 5-Step Progress Stepper -->
+        <div class="px-5 py-3 bg-white border-b border-slate-200 flex-shrink-0 space-y-2.5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-black text-sm">G</span>
+                    <div>
+                        <h3 class="font-extrabold text-slate-900 text-sm">Tạo chiến dịch ứng dụng mới (Google App Campaigns - ACi)</h3>
+                        <p class="text-[11px] text-slate-500 font-mono">Tài khoản: App Studio Global (CID: 842-194-0021)</p>
+                    </div>
+                </div>
+                <button onclick="gadsCloseCreateModal()" class="p-1.5 text-slate-400 hover:text-slate-800 rounded-lg cursor-pointer text-sm">✕</button>
+            </div>
+
+            <!-- Stepper Bar -->
+            <div class="flex items-center justify-between text-xs font-semibold overflow-x-auto gap-2 py-1 border-t border-slate-100">
+                <button onclick="gadsWizardSetStep(1)" id="gadsStepTab1" class="flex items-center gap-1.5 text-indigo-600 font-bold border-b-2 border-indigo-600 pb-1 cursor-pointer whitespace-nowrap">
+                    <span class="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px]">1</span>
+                    <span>1. Mục tiêu</span>
+                </button>
+                <span class="text-slate-300">──</span>
+                <button onclick="gadsWizardSetStep(2)" id="gadsStepTab2" class="flex items-center gap-1.5 text-slate-500 hover:text-slate-900 pb-1 cursor-pointer whitespace-nowrap">
+                    <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[10px]">2</span>
+                    <span>2. Cài đặt</span>
+                </button>
+                <span class="text-slate-300">──</span>
+                <button onclick="gadsWizardSetStep(3)" id="gadsStepTab3" class="flex items-center gap-1.5 text-slate-500 hover:text-slate-900 pb-1 cursor-pointer whitespace-nowrap">
+                    <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[10px]">3</span>
+                    <span>3. Ngân sách & Đặt giá thầu</span>
+                </button>
+                <span class="text-slate-300">──</span>
+                <button onclick="gadsWizardSetStep(4)" id="gadsStepTab4" class="flex items-center gap-1.5 text-slate-500 hover:text-slate-900 pb-1 cursor-pointer whitespace-nowrap">
+                    <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[10px]">4</span>
+                    <span>4. Nhóm tài sản (Assets)</span>
+                </button>
+                <span class="text-slate-300">──</span>
+                <button onclick="gadsWizardSetStep(5)" id="gadsStepTab5" class="flex items-center gap-1.5 text-slate-500 hover:text-slate-900 pb-1 cursor-pointer whitespace-nowrap">
+                    <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[10px]">5</span>
+                    <span>5. Xem lại</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scrollable Modal Body -->
+        <div class="flex-1 p-5 overflow-y-auto space-y-5 text-xs custom-scrollbar">
+            
+            <!-- STEP 1: MỤC TIÊU & CHỌN APP -->
+            <div id="gadsStepBox1" class="space-y-4">
+                <div class="border-b pb-2">
+                    <h4 class="font-bold text-slate-900 text-sm">Bước 1: Chọn mục tiêu chiến dịch của bạn</h4>
+                    <p class="text-slate-500 text-[11px]">Chọn mục tiêu 'Quảng bá ứng dụng' để tối ưu hóa lượt tải về trên Google Play và Search.</p>
+                </div>
+
+                <!-- 8 Google Cards Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div class="p-3 rounded-xl border border-slate-200 text-slate-400 bg-slate-50 opacity-60">
+                        <div class="font-bold text-xs mb-1">🛒 Doanh số</div>
+                        <div class="text-[10px] leading-tight">Thúc đẩy bán hàng trực tuyến hoặc tại cửa hàng.</div>
+                    </div>
+                    <div class="p-3 rounded-xl border border-slate-200 text-slate-400 bg-slate-50 opacity-60">
+                        <div class="font-bold text-xs mb-1">📋 Khách hàng tiềm năng</div>
+                        <div class="text-[10px] leading-tight">Thu hút khách hàng tiềm năng qua biểu mẫu.</div>
+                    </div>
+                    <div class="p-3 rounded-xl border border-slate-200 text-slate-400 bg-slate-50 opacity-60">
+                        <div class="font-bold text-xs mb-1">🌐 Lưu lượng trang web</div>
+                        <div class="text-[10px] leading-tight">Thúc đẩy người dùng truy cập trang web.</div>
+                    </div>
+                    <div class="p-3 rounded-xl border border-slate-200 text-slate-400 bg-slate-50 opacity-60">
+                        <div class="font-bold text-xs mb-1">🔍 Cân nhắc sản phẩm</div>
+                        <div class="text-[10px] leading-tight">Khuyến khích tìm hiểu sản phẩm.</div>
+                    </div>
+
+                    <!-- SELECTED: QUẢNG BÁ ỨNG DỤNG -->
+                    <div class="p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 text-indigo-950 font-bold shadow-xs">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs">📲 Quảng bá ứng dụng</span>
+                            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                        </div>
+                        <div class="text-[10px] font-normal text-indigo-900 leading-tight">Tối đa hóa số lượt cài đặt và tương tác cho ứng dụng của bạn.</div>
+                    </div>
+
+                    <div class="p-3 rounded-xl border border-slate-200 text-slate-400 bg-slate-50 opacity-60">
+                        <div class="font-bold text-xs mb-1">📢 Nhận biết thương hiệu</div>
+                        <div class="text-[10px] leading-tight">Tiếp cận đối tượng rộng rãi.</div>
+                    </div>
+                    <div class="p-3 rounded-xl border border-slate-200 text-slate-400 bg-slate-50 opacity-60">
+                        <div class="font-bold text-xs mb-1">🏬 Lượt ghé cửa hàng</div>
+                        <div class="text-[10px] leading-tight">Thúc đẩy ghé thăm cửa hàng trực tiếp.</div>
+                    </div>
+                    <div class="p-3 rounded-xl border border-slate-200 text-slate-400 bg-slate-50 opacity-60">
+                        <div class="font-bold text-xs mb-1">⚡ Không cần hướng dẫn</div>
+                        <div class="text-[10px] leading-tight">Tạo chiến dịch theo cách thủ công.</div>
+                    </div>
+                </div>
+
+                <!-- Subtype & App Selection -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="font-bold text-slate-800 text-xs">Loại phụ của chiến dịch ứng dụng (App Subtype):</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <label class="p-3 rounded-lg border-2 border-indigo-500 bg-white flex items-start gap-2 cursor-pointer">
+                            <input type="radio" name="gads_subtype" value="aci" checked class="mt-0.5 text-indigo-600">
+                            <div>
+                                <div class="font-bold text-slate-900">Lượt cài đặt ứng dụng (ACi)</div>
+                                <div class="text-[10px] text-slate-500 mt-0.5">Tập trung tối đa hóa người dùng mới tải app.</div>
+                            </div>
+                        </label>
+                        <label class="p-3 rounded-lg border border-slate-200 hover:border-slate-300 bg-white flex items-start gap-2 cursor-pointer">
+                            <input type="radio" name="gads_subtype" value="ace" class="mt-0.5 text-indigo-600">
+                            <div>
+                                <div class="font-bold text-slate-900">Tương tác ứng dụng (ACe)</div>
+                                <div class="text-[10px] text-slate-500 mt-0.5">Kêu gọi người dùng cũ mở app thực hiện in-app action.</div>
+                            </div>
+                        </label>
+                        <label class="p-3 rounded-lg border border-slate-200 hover:border-slate-300 bg-white flex items-start gap-2 cursor-pointer">
+                            <input type="radio" name="gads_subtype" value="prereg" class="mt-0.5 text-indigo-600">
+                            <div>
+                                <div class="font-bold text-slate-900">Đăng ký trước (Pre-reg)</div>
+                                <div class="text-[10px] text-slate-500 mt-0.5">Thu hút đăng ký trước khi phát hành game/app.</div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Platform & App Package Lookup -->
+                    <div class="pt-2 border-t border-slate-200 space-y-2">
+                        <div class="font-bold text-slate-800 text-xs">Nền tảng & Ứng dụng:</div>
+                        <div class="flex items-center gap-4 mb-2">
+                            <label class="flex items-center gap-1.5 cursor-pointer font-bold text-slate-800">
+                                <input type="radio" name="gads_platform" value="android" checked class="text-indigo-600">
+                                <span>Android (Google Play)</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 cursor-pointer text-slate-600">
+                                <input type="radio" name="gads_platform" value="ios" class="text-indigo-600">
+                                <span>iOS (Apple App Store)</span>
+                            </label>
+                        </div>
+                        <!-- App Selected Card -->
+                        <div class="p-3 rounded-xl bg-white border border-indigo-200 flex items-center justify-between gap-3 shadow-2xs">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 text-white flex items-center justify-center text-lg font-bold shadow-xs">
+                                    🔊
+                                </div>
+                                <div>
+                                    <div class="font-bold text-slate-900 text-xs">SoundWave Pro: Cleaner & Boost</div>
+                                    <div class="text-[10px] text-slate-500 font-mono">com.cleaner.master.boost • Tiện ích & Công cụ</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">4.8 ★ (125K reviews)</span>
+                                <div class="text-[10px] text-slate-500 mt-0.5">5,000,000+ Downloads</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: CÀI ĐẶT CHIẾN DỊCH -->
+            <div id="gadsStepBox2" class="space-y-4 hidden">
+                <div class="border-b pb-2">
+                    <h4 class="font-bold text-slate-900 text-sm">Bước 2: Cài đặt chiến dịch (Campaign Settings)</h4>
+                    <p class="text-slate-500 text-[11px]">Thiết lập tên chiến dịch, vị trí địa lý và ngôn ngữ của người dùng mục tiêu.</p>
+                </div>
+                <div class="space-y-3.5">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Tên chiến dịch:</label>
+                        <input type="text" id="gadsWizardCampName" value="[Google_ACi] Android_US_TargetCPI_Test_v1" class="w-full p-2.5 rounded-lg border border-slate-300 font-medium text-xs focus:border-indigo-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Vị trí địa lý (Locations):</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer text-slate-700">
+                                <input type="radio" name="gads_loc" value="all" class="text-indigo-600">
+                                <span>Tất cả các quốc gia và vùng lãnh thổ (Toàn cầu)</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer font-bold text-indigo-900 bg-indigo-50/70 p-2 rounded-lg border border-indigo-200">
+                                <input type="radio" name="gads_loc" value="us" checked class="text-indigo-600">
+                                <span>Hoa Kỳ (United States - Tier 1 ARPU cao)</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-slate-700">
+                                <input type="radio" name="gads_loc" value="vn" class="text-indigo-600">
+                                <span>Việt Nam</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-slate-700">
+                                <input type="radio" name="gads_loc" value="custom" class="text-indigo-600">
+                                <span>Nhập vị trí khác (Tier 1: US, UK, CA, AU, DE)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Ngôn ngữ:</label>
+                        <select class="w-full p-2.5 rounded-lg border border-slate-300 font-medium text-xs bg-white">
+                            <option selected>Tiếng Anh (English)</option>
+                            <option>Tất cả ngôn ngữ</option>
+                            <option>Tiếng Việt</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: NGÂN SÁCH & ĐẶT GIÁ THẦU -->
+            <div id="gadsStepBox3" class="space-y-4 hidden">
+                <div class="border-b pb-2">
+                    <h4 class="font-bold text-slate-900 text-sm">Bước 3: Ngân sách & Chiến lược giá thầu (Budget & Bidding)</h4>
+                    <p class="text-slate-500 text-[11px]">Áp dụng nguyên tắc ngân sách tối thiểu 50x Target CPI để thuật toán máy học Google hoàn thành giai đoạn học hỏi.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Ngân sách hàng ngày trung bình ($ USD/ngày):</label>
+                            <input type="number" id="gadsWizardBudget" value="100.00" step="5" class="w-full p-2.5 rounded-lg border border-slate-300 font-mono text-xs font-bold text-slate-900 focus:border-indigo-600 focus:outline-none" oninput="gadsWizardCheckBudgetRule()">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Trọng tâm đặt giá thầu:</label>
+                            <select id="gadsWizardBiddingFocus" class="w-full p-2.5 rounded-lg border border-slate-300 font-medium text-xs bg-white">
+                                <option value="installs" selected>Khối lượng cài đặt (Target CPI)</option>
+                                <option value="actions">Hành động trong ứng dụng (Target CPA)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="font-bold text-slate-700">Giá thầu chi phí mục tiêu cho mỗi lượt cài đặt (Target CPI):</label>
+                            <span class="text-xs font-mono font-bold text-indigo-700">$0.80 / Install</span>
+                        </div>
+                        <input type="number" id="gadsWizardTargetCpi" value="0.80" step="0.05" class="w-full p-2.5 rounded-lg border border-slate-300 font-mono text-xs font-bold text-slate-900 focus:border-indigo-600 focus:outline-none" oninput="gadsWizardCheckBudgetRule()">
+                    </div>
+
+                    <!-- 50x Budget Safety Rule Live Meter -->
+                    <div id="gadsWizardBudgetMeter" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold flex items-center gap-1.5">
+                                <span>🟢</span> <span>Thước đo an toàn ngân sách Google Ads (50x Rule):</span>
+                            </span>
+                            <span id="gadsWizardRatioBadge" class="font-mono font-black text-emerald-700">125x Target CPI</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-emerald-200 rounded-full overflow-hidden">
+                            <div id="gadsWizardRatioBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 100%;"></div>
+                        </div>
+                        <p id="gadsWizardRatioText" class="text-[11px] leading-relaxed text-emerald-900">
+                            Tuyệt vời! Ngân sách $100.00/ngày đạt <b>125x Target CPI</b> ($0.80). Đã vượt xa ngưỡng tối thiểu 50x Target CPI ($40.00/ngày) theo khuyến nghị chính thức của Google để thuật toán máy học thu thập đủ 50 lượt chuyển đổi/tuần và vượt qua Learning Phase!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4: NHÓM TÀI SẢN (ASSET GROUP & AD STRENGTH) -->
+            <div id="gadsStepBox4" class="space-y-4 hidden">
+                <div class="flex items-center justify-between border-b pb-2">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm">Bước 4: Nhóm tài sản quảng cáo (Asset Group)</h4>
+                        <p class="text-slate-500 text-[11px]">Nhập tiêu đề, mô tả và video. Google AI sẽ tự động ghép thành hàng trăm biến thể quảng cáo.</p>
+                    </div>
+                    <!-- Google Ad Strength Meter -->
+                    <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                        <div class="w-7 h-7 rounded-full border-2 border-emerald-500 flex items-center justify-center font-bold text-emerald-600 text-[10px]">
+                            95%
+                        </div>
+                        <div>
+                            <div class="text-[9px] text-slate-400 font-bold uppercase">Độ mạnh quảng cáo</div>
+                            <div id="gadsWAdStrengthLabel" class="text-xs font-black text-emerald-600">RẤT TỐT (EXCELLENT)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- Left: 5 Headlines & 5 Descriptions (7 cols) -->
+                    <div class="lg:col-span-7 space-y-3.5">
+                        <div class="space-y-2">
+                            <div class="font-bold text-slate-800 text-xs flex items-center justify-between">
+                                <span>Tiêu đề quảng cáo (Tối đa 5 dòng, 30 ký tự/dòng):</span>
+                                <span class="text-[10px] text-indigo-600 font-mono">Đã nhập 5/5</span>
+                            </div>
+                            <input type="text" id="gadsWH1" value="Tăng Tốc Điện Thoại Ngay" maxlength="30" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
+                            <input type="text" id="gadsWH2" value="Dọn Rác & Bộ Nhớ 1 Chạm" maxlength="30" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
+                            <input type="text" id="gadsWH3" value="Tiết Kiệm Pin Siêu Cấp" maxlength="30" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
+                            <input type="text" id="gadsWH4" value="Quét Virus Bảo Mật Cao" maxlength="30" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
+                            <input type="text" id="gadsWH5" value="Trải Nghiệm Mượt Mà 100%" maxlength="30" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-medium" oninput="gadsWizardRecalcStrength()">
+                        </div>
+
+                        <div class="space-y-2 pt-2 border-t border-slate-100">
+                            <div class="font-bold text-slate-800 text-xs flex items-center justify-between">
+                                <span>Mô tả quảng cáo (Tối đa 5 dòng, 90 ký tự/dòng):</span>
+                                <span class="text-[10px] text-indigo-600 font-mono">Đã nhập 5/5</span>
+                            </div>
+                            <input type="text" id="gadsWD1" value="Ứng dụng dọn dẹp hàng đầu giúp điện thoại chạy nhanh như mới mua. Tải ngay!" maxlength="90" class="w-full p-2 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
+                            <input type="text" id="gadsWD2" value="Giải phóng dung lượng bộ nhớ tức thì, xóa sạch file rác và tối ưu RAM chỉ với 1 chạm." maxlength="90" class="w-full p-2 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
+                            <input type="text" id="gadsWD3" value="Hơn 5 triệu người dùng toàn cầu tin dùng. Đạt 4.8 sao trên Google Play Store." maxlength="90" class="w-full p-2 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
+                            <input type="text" id="gadsWD4" value="Bảo vệ màng loa bằng tần số âm thanh 165Hz đẩy nước và bụi bẩn siêu sạch." maxlength="90" class="w-full p-2 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
+                            <input type="text" id="gadsWD5" value="Kéo dài thời lượng pin và duy trì hiệu suất mượt mà 24/7 cho thiết bị Android." maxlength="90" class="w-full p-2 rounded-lg border border-slate-300 text-xs" oninput="gadsWizardRecalcStrength()">
+                        </div>
+
+                        <div class="space-y-2 pt-2 border-t border-slate-100">
+                            <div class="font-bold text-slate-800 text-xs">Video YouTube (Bắt buộc Shorts 9:16 & Ngang 16:9):</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[11px] text-slate-500 mb-0.5">Shorts Dọc (9:16):</label>
+                                    <input type="text" id="gadsWVPort" value="https://youtube.com/shorts/water_eject_165hz" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-mono" oninput="gadsWizardRecalcStrength()">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-slate-500 mb-0.5">Video Ngang (16:9):</label>
+                                    <input type="text" id="gadsWVLand" value="https://youtube.com/watch?v=cleaner_boost_demo" class="w-full p-2 rounded-lg border border-slate-300 text-xs font-mono" oninput="gadsWizardRecalcStrength()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Multi-Channel Live Preview (5 cols) -->
+                    <div class="lg:col-span-5 space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-slate-800 text-xs">Xem trước hiển thị:</span>
+                            <div class="flex gap-1 text-[10px] font-bold bg-white p-1 rounded-lg border border-slate-200">
+                                <button onclick="gadsWizardSetPrev('play')" id="gadsWTabPlay" class="px-2 py-1 rounded bg-indigo-50 text-indigo-700 font-bold">Play Store</button>
+                                <button onclick="gadsWizardSetPrev('search')" id="gadsWTabSearch" class="px-2 py-1 rounded text-slate-600">Google Search</button>
+                                <button onclick="gadsWizardSetPrev('shorts')" id="gadsWTabShorts" class="px-2 py-1 rounded text-slate-600">YouTube</button>
+                            </div>
+                        </div>
+
+                        <!-- 1. Google Play Preview -->
+                        <div id="gadsWBoxPlay" class="p-3 bg-white rounded-xl border border-slate-200 shadow-xs space-y-2">
+                            <div class="text-[10px] font-bold text-slate-400 uppercase">Quảng cáo • Được tài trợ trên Google Play</div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 text-white flex items-center justify-center text-xl font-bold shadow-xs">
+                                    🔊
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-bold text-slate-900 text-xs" id="gadsWPrevPlayTitle">Tăng Tốc Điện Thoại Ngay</div>
+                                    <div class="text-[10px] text-slate-500">SoundWave Pro • Công cụ</div>
+                                    <div class="text-[10px] text-amber-500 font-bold">4.8 ★★★★★ (125K)</div>
+                                </div>
+                                <button class="px-3 py-1 bg-emerald-600 text-white font-bold rounded-full text-xs">Cài đặt</button>
+                            </div>
+                            <p class="text-[11px] text-slate-600 leading-tight" id="gadsWPrevPlayDesc">
+                                Ứng dụng dọn dẹp hàng đầu giúp điện thoại chạy nhanh như mới mua. Tải ngay!
+                            </p>
+                        </div>
+
+                        <!-- 2. Google Search Preview -->
+                        <div id="gadsWBoxSearch" class="p-3 bg-white rounded-xl border border-slate-200 shadow-xs space-y-1.5 hidden">
+                            <div class="flex items-center gap-1.5 text-[10px]">
+                                <span class="font-bold text-slate-900">Quảng cáo</span>
+                                <span class="text-slate-400">play.google.com/store/apps/soundwave</span>
+                            </div>
+                            <div class="text-xs font-bold text-blue-700 hover:underline cursor-pointer" id="gadsWPrevSearchTitle">
+                                Tăng Tốc Điện Thoại Ngay - Dọn Rác & Bộ Nhớ 1 Chạm
+                            </div>
+                            <p class="text-[11px] text-slate-600 leading-tight" id="gadsWPrevSearchDesc">
+                                Ứng dụng dọn dẹp hàng đầu giúp điện thoại chạy nhanh như mới mua. Tải ngay! Hơn 5 triệu người dùng tin cậy đánh giá 4.8 sao.
+                            </p>
+                        </div>
+
+                        <!-- 3. YouTube Shorts Preview -->
+                        <div id="gadsWBoxShorts" class="p-3 bg-slate-900 text-white rounded-xl shadow-xs space-y-2 hidden">
+                            <div class="h-32 bg-slate-800 rounded-lg flex flex-col items-center justify-center text-center p-2">
+                                <span class="text-2xl mb-1">▶️</span>
+                                <span class="text-[10px] font-mono text-cyan-300">YouTube Shorts 9:16 Video</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="truncate text-xs font-bold">SoundWave Pro: Cleaner Boost</div>
+                                <button class="px-3 py-1 rounded bg-indigo-600 text-white font-bold text-xs">Cài đặt</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5: XEM LẠI & XUẤT BẢN -->
+            <div id="gadsStepBox5" class="space-y-4 hidden">
+                <div class="border-b pb-2">
+                    <h4 class="font-bold text-slate-900 text-sm">Bước 5: Xem lại cấu hình chiến dịch (Review)</h4>
+                    <p class="text-slate-500 text-[11px]">Kiểm tra lại toàn bộ thông số trước khi xuất bản lên máy chủ Google Ads.</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
+                    <div class="grid grid-cols-2 gap-3 border-b border-slate-200 pb-3">
+                        <div>
+                            <span class="text-slate-500 block">Tên chiến dịch:</span>
+                            <span class="font-bold text-slate-900" id="gadsWRevName">[Google_ACi] Android_US_TargetCPI_Test_v1</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">Mục tiêu chiến dịch:</span>
+                            <span class="font-bold text-indigo-700">Quảng bá ứng dụng (ACi - App Installs)</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 border-b border-slate-200 pb-3">
+                        <div>
+                            <span class="text-slate-500 block">Vị trí địa lý:</span>
+                            <span class="font-bold text-slate-900">Hoa Kỳ (United States - Tier 1)</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">Ứng dụng mục tiêu:</span>
+                            <span class="font-bold text-slate-900">SoundWave Pro (com.cleaner.master.boost)</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 border-b border-slate-200 pb-3">
+                        <div>
+                            <span class="text-slate-500 block">Ngân sách hàng ngày:</span>
+                            <span class="font-bold text-emerald-700 font-mono" id="gadsWRevBudget">$100.00 / ngày</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">Chiến lược giá thầu:</span>
+                            <span class="font-bold text-indigo-700 font-mono" id="gadsWRevCpi">Target CPI: $0.80</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block mb-1">Số lượng tài sản trong Asset Group:</span>
+                        <div class="flex items-center gap-3 font-semibold text-slate-700">
+                            <span>✓ 5 Headlines</span>
+                            <span>✓ 5 Descriptions</span>
+                            <span>✓ 2 YouTube Videos</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-800 font-bold">Độ mạnh: Rất tốt</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-[11px] leading-relaxed">
+                    💡 <b>Thông báo từ Google Smart Bidding:</b> Sau khi xuất bản, chiến dịch sẽ trải qua giai đoạn máy học (Learning Phase) trong 7 ngày để thu thập tối thiểu 50 lượt cài đặt nhằm ổn định giá thầu Target CPI.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Navigation Controls -->
+        <div class="h-14 px-5 bg-white border-t border-slate-200 flex items-center justify-between flex-shrink-0">
+            <button onclick="gadsCloseCreateModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs transition cursor-pointer">
+                Đóng
+            </button>
+            <div class="flex items-center gap-3">
+                <button onclick="gadsWizardPrevStep()" id="gadsWBtnBack" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs transition cursor-pointer hidden">
+                    ← Quay lại
+                </button>
+                <button onclick="gadsWizardNextStep()" id="gadsWBtnNext" class="px-6 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition cursor-pointer shadow-md flex items-center gap-1.5">
+                    <span>Tiếp tục</span> <span>→</span>
+                </button>
+                <button onclick="gadsWizardPublishModal()" id="gadsWBtnPublish" class="px-6 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition cursor-pointer shadow-md hidden flex items-center gap-2">
+                    <span>🚀</span> <span>Xuất bản chiến dịch Google Ads</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="fullscreen-gads" class="space-y-6">
                 <!-- Mission Prompt Box -->
                 <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-900 space-y-1 shadow-2xs">
                     <div class="font-bold uppercase tracking-wider flex items-center gap-1.5 text-indigo-800">
@@ -839,7 +1419,7 @@
                         <span class="text-xs text-slate-300">Blended CPI: <b class="text-emerald-400 font-mono font-bold">$0.271</b></span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button onclick="gadsToggleCreateWizard()" id="gadsBtnToggleWizard" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition flex items-center gap-2 cursor-pointer shadow-xs">
+                        <button onclick="gadsOpenCreateModal()" id="gadsBtnToggleWizard" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition flex items-center gap-2 cursor-pointer shadow-xs">
                             <span>+</span> <span>Tạo Chiến Dịch ACi Mới (Wizard)</span>
                         </button>
                     </div>
@@ -1065,7 +1645,358 @@
         <div id="tabContent-tiktok-sim" class="hidden w-full space-y-5">
             
             <!-- ================= TAB 3: TIKTOK ADS MANAGER SIMULATOR (APP PROMOTION & SPARK ADS) ================= -->
-            <div id="fullscreen-tiktok" class="space-y-6">
+            
+<!-- ================= MODAL: TIKTOK ADS 3-STEP CAMPAIGN WIZARD ================= -->
+<div id="ttCreateModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-150">
+    <div class="bg-white rounded-2xl w-full max-w-5xl h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-slate-300">
+        <!-- Header with 3-Step Progress Stepper -->
+        <div class="px-5 py-3 bg-slate-900 text-white border-b border-slate-800 flex-shrink-0 space-y-2.5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center font-black text-sm">♪</span>
+                    <div>
+                        <h3 class="font-extrabold text-white text-sm">Tạo chiến dịch TikTok Ads Manager mới (App Promotion & Spark Ads)</h3>
+                        <p class="text-[11px] text-slate-400 font-mono">Advertiser: TikTok Studio Global (Adv ID: 7129-8401)</p>
+                    </div>
+                </div>
+                <button onclick="ttCloseCreateModal()" class="p-1.5 text-slate-400 hover:text-white rounded-lg cursor-pointer text-sm">✕</button>
+            </div>
+
+            <!-- TikTok Stepper Bar -->
+            <div class="flex items-center justify-between text-xs font-semibold overflow-x-auto gap-4 py-1 border-t border-slate-800">
+                <button onclick="ttWizardSetStep(1)" id="ttStepTab1" class="flex items-center gap-2 text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1 cursor-pointer">
+                    <span class="w-5 h-5 rounded-full bg-cyan-400 text-slate-900 flex items-center justify-center text-[10px] font-black">1</span>
+                    <span>1. Cấp Chiến Dịch (Campaign)</span>
+                </button>
+                <span class="text-slate-600">──────</span>
+                <button onclick="ttWizardSetStep(2)" id="ttStepTab2" class="flex items-center gap-2 text-slate-400 hover:text-white pb-1 cursor-pointer">
+                    <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center text-[10px] font-black">2</span>
+                    <span>2. Cấp Nhóm Quảng Cáo (Ad Group)</span>
+                </button>
+                <span class="text-slate-600">──────</span>
+                <button onclick="ttWizardSetStep(3)" id="ttStepTab3" class="flex items-center gap-2 text-slate-400 hover:text-white pb-1 cursor-pointer">
+                    <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center text-[10px] font-black">3</span>
+                    <span>3. Cấp Quảng Cáo & Sáng Tạo (Ad Creative)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scrollable Modal Body -->
+        <div class="flex-1 p-5 overflow-y-auto space-y-5 text-xs custom-scrollbar">
+            
+            <!-- STEP 1: CAMPAIGN LEVEL -->
+            <div id="ttStepBox1" class="space-y-4">
+                <div class="border-b pb-2">
+                    <h4 class="font-bold text-slate-900 text-sm">Bước 1: Thiết lập cấp chiến dịch (Campaign Level)</h4>
+                    <p class="text-slate-500 text-[11px]">Chọn chế độ tạo chiến dịch và mục tiêu quảng bá ứng dụng.</p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="font-bold text-slate-800 text-xs">Chế độ tạo chiến dịch:</div>
+                    <div class="flex items-center gap-4">
+                        <label class="flex items-center gap-2 font-bold text-slate-900 cursor-pointer">
+                            <input type="radio" name="tt_mode" value="custom" checked class="text-rose-600">
+                            <span>Chế độ tùy chỉnh (Custom Mode - Đầy đủ tính năng chuyên sâu)</span>
+                        </label>
+                        <label class="flex items-center gap-2 text-slate-500 cursor-pointer">
+                            <input type="radio" name="tt_mode" value="simplified" class="text-rose-600">
+                            <span>Chế độ rút gọn (Simplified Mode)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="font-bold text-slate-800 text-xs">Mục tiêu quảng cáo (Advertising Objectives):</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div class="p-3 rounded-xl border border-slate-200 text-slate-400 bg-slate-50 opacity-60">
+                            <div class="font-bold text-xs mb-1">📢 Phạm vi tiếp cận</div>
+                            <div class="text-[10px]">Hiển thị quảng cáo cho số lượng người tối đa.</div>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 text-slate-400 bg-slate-50 opacity-60">
+                            <div class="font-bold text-xs mb-1">🔗 Lưu lượng truy cập</div>
+                            <div class="text-[10px]">Chuyển người dùng đến URL trang đích.</div>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 text-slate-400 bg-slate-50 opacity-60">
+                            <div class="font-bold text-xs mb-1">🎬 Lượt xem video</div>
+                            <div class="text-[10px]">Tối đa hóa lượt xem video 2s hoặc 6s.</div>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 text-slate-400 bg-slate-50 opacity-60">
+                            <div class="font-bold text-xs mb-1">📋 Khách hàng tiềm năng</div>
+                            <div class="text-[10px]">Thu thập thông tin qua biểu mẫu TikTok.</div>
+                        </div>
+
+                        <!-- SELECTED: APP PROMOTION -->
+                        <div class="p-3 rounded-xl border-2 border-rose-500 bg-rose-50/70 text-rose-950 font-bold shadow-xs">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs">📲 Quảng bá ứng dụng</span>
+                                <span class="w-2 h-2 rounded-full bg-rose-600"></span>
+                            </div>
+                            <div class="text-[10px] font-normal text-rose-900 leading-tight">Tìm kiếm người dùng mới cài đặt ứng dụng hoặc thực hiện sự kiện in-app.</div>
+                        </div>
+
+                        <div class="p-3 rounded-xl border border-slate-200 text-slate-400 bg-slate-50 opacity-60">
+                            <div class="font-bold text-xs mb-1">🛒 Chuyển đổi web</div>
+                            <div class="text-[10px]">Thúc đẩy hành động mua hàng có giá trị.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3 pt-2">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Tên chiến dịch TikTok:</label>
+                        <input type="text" id="ttWizardCampName" value="[TikTok_App] US_Tier1_SoundWave_Spark_v1" class="w-full p-2.5 rounded-lg border border-slate-300 font-medium text-xs focus:border-rose-500 focus:outline-none">
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50">
+                        <div>
+                            <div class="font-bold text-slate-900 text-xs">Chiến dịch chuyên dụng cho iOS 14+ (SKAN / ATT):</div>
+                            <div class="text-[10px] text-slate-500">Bật nếu bạn chạy ứng dụng iOS tuân thủ khuôn khổ SKAdNetwork của Apple (Tối đa 8 chiến dịch/app).</div>
+                        </div>
+                        <input type="checkbox" id="ttWizardSkanToggle" class="w-5 h-5 accent-rose-600 cursor-pointer">
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50">
+                        <div>
+                            <div class="font-bold text-slate-900 text-xs">Tối ưu hóa ngân sách chiến dịch (CBO):</div>
+                            <div class="text-[10px] text-slate-500">Tự động phân bổ ngân sách chiến dịch cho nhóm quảng cáo có hiệu suất cao nhất (Tối thiểu $50/ngày).</div>
+                        </div>
+                        <input type="checkbox" id="ttWizardCboToggle" checked class="w-5 h-5 accent-rose-600 cursor-pointer">
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: AD GROUP LEVEL -->
+            <div id="ttStepBox2" class="space-y-4 hidden">
+                <div class="border-b pb-2">
+                    <h4 class="font-bold text-slate-900 text-sm">Bước 2: Cài đặt nhóm quảng cáo (Ad Group Level)</h4>
+                    <p class="text-slate-500 text-[11px]">Chọn vị trí hiển thị, nhắm mục tiêu nhân khẩu học, phiên bản hệ điều hành và ngân sách.</p>
+                </div>
+
+                <div class="space-y-3.5">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Tên nhóm quảng cáo:</label>
+                        <input type="text" id="ttWizardAdgroupName" value="US_Age18-34_Android10Plus_FeedPangle" class="w-full p-2.5 rounded-lg border border-slate-300 font-medium text-xs focus:border-rose-500 focus:outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Vị trí hiển thị (Placements):</label>
+                            <select id="ttWizardPlacements" class="w-full p-2.5 rounded-lg border border-slate-300 font-medium text-xs bg-white">
+                                <option value="auto" selected>Tự động (TikTok Feed + Mạng Pangle) - Khuyên dùng</option>
+                                <option value="feed">Chỉ TikTok For You Feed</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Khu vực địa lý (Location):</label>
+                            <select id="ttWizardGeo" class="w-full p-2.5 rounded-lg border border-slate-300 font-medium text-xs bg-white">
+                                <option value="us" selected>United States (Tier 1 - CPM $8 - $14)</option>
+                                <option value="tier2">Brazil & Mexico (Tier 2 - CPM $2 - $4)</option>
+                                <option value="sea">Đông Nam Á (VN, TH, ID, PH)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Demographics & Device Targeting -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                        <div class="font-bold text-slate-800 text-xs">Nhắm mục tiêu nhân khẩu học & Thiết bị:</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Độ tuổi:</label>
+                                <div class="flex flex-wrap gap-2 text-xs">
+                                    <label class="flex items-center gap-1 font-bold text-rose-700"><input type="checkbox" checked class="accent-rose-600"> 18-24</label>
+                                    <label class="flex items-center gap-1 font-bold text-rose-700"><input type="checkbox" checked class="accent-rose-600"> 25-34</label>
+                                    <label class="flex items-center gap-1 text-slate-600"><input type="checkbox" class="accent-rose-600"> 35-44</label>
+                                    <label class="flex items-center gap-1 text-slate-600"><input type="checkbox" class="accent-rose-600"> 45-54</label>
+                                    <label class="flex items-center gap-1 text-slate-600"><input type="checkbox" class="accent-rose-600"> 55+</label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Hệ điều hành tối thiểu (OS Version):</label>
+                                <select class="w-full p-2 rounded-lg border border-slate-300 text-xs bg-white font-bold text-indigo-700">
+                                    <option selected>Android 10.0 trở lên (Loại bỏ máy cũ, giảm crash)</option>
+                                    <option>Android 9.0 trở lên</option>
+                                    <option>Không giới hạn hệ điều hành</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Budget & Bidding -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="font-bold text-slate-700">Ngân sách hàng ngày ($/ngày):</label>
+                                <span class="font-mono font-bold text-rose-600 text-xs" id="ttWizardBudgetDisplay">$50.00 / ngày</span>
+                            </div>
+                            <input type="range" min="20" max="300" step="10" value="50" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-500" oninput="ttWizardSyncBudget(this.value)">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Chiến lược giá thầu:</label>
+                            <select class="w-full p-2.5 rounded-lg border border-slate-300 font-medium text-xs bg-white">
+                                <option selected>Chi phí thấp nhất (Lowest Cost - Auto)</option>
+                                <option>Giới hạn giá thầu (Bid Cap: $0.35/Install)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: CREATIVE & SPARK ADS -->
+            <div id="ttStepBox3" class="space-y-4 hidden">
+                <div class="border-b pb-2">
+                    <h4 class="font-bold text-slate-900 text-sm">Bước 3: Thiết lập quảng cáo & Sáng tạo (Spark Ads Mode)</h4>
+                    <p class="text-slate-500 text-[11px]">Kích hoạt chế độ Spark Ads để tăng 142% tỷ lệ chuyển đổi CVR qua tài khoản Creator TikTok.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- Left: Form inputs (7 cols) -->
+                    <div class="lg:col-span-7 space-y-3.5">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Tên quảng cáo:</label>
+                            <input type="text" id="ttWizardAdName" value="Ad01_Spark_WaveTrend_165Hz" class="w-full p-2.5 rounded-lg border border-slate-300 font-medium text-xs">
+                        </div>
+
+                        <!-- Spark Ads Box -->
+                        <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <div class="font-bold text-rose-950 flex items-center gap-1.5 text-xs">
+                                    <span>✨</span> <span>Chế độ Spark Ads (Ủy quyền bài đăng TikTok thật):</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white">+142% CVR</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                <div>
+                                    <label class="block text-[11px] text-slate-600 mb-0.5">Tài khoản Creator TikTok:</label>
+                                    <input type="text" id="ttWizardCreatorHandle" value="@cleaner.soundwave.official" class="w-full p-2 rounded-lg border border-slate-300 font-bold text-slate-800" oninput="ttWizardUpdateMockup()">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-slate-600 mb-0.5">Mã ủy quyền (Video Auth Code):</label>
+                                    <input type="text" value="tiktok_spark_auth_789123" class="w-full p-2 rounded-lg border border-slate-300 font-mono text-slate-600 bg-white" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Nội dung Caption (Kèm Hashtag xu hướng):</label>
+                            <textarea id="ttWizardCaption" rows="2" class="w-full p-2.5 rounded-lg border border-slate-300 font-medium text-xs focus:border-rose-500 focus:outline-none" oninput="ttWizardUpdateMockup()">Loa điện thoại bị vô nước rè rè? 💦 Dùng app này phát sóng âm 165Hz là đẩy sạch nước sau 15 giây! #cleaner #lifehack #tips #fyp</textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">Âm nhạc TikTok (Soundtrack):</label>
+                                <input type="text" id="ttWizardMusic" value="Original Sound - Phonk Water Bass (Viral Trend 🎵)" class="w-full p-2.5 rounded-lg border border-slate-300 font-medium text-xs" oninput="ttWizardUpdateMockup()">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">Nút kêu gọi hành động (Call To Action):</label>
+                                <select id="ttWizardCta" class="w-full p-2.5 rounded-lg border border-slate-300 font-medium text-xs bg-white" onchange="ttWizardUpdateMockup()">
+                                    <option value="Tải xuống" selected>Tải xuống (Download)</option>
+                                    <option value="Cài đặt ngay">Cài đặt ngay (Install Now)</option>
+                                    <option value="Trải nghiệm ngay">Trải nghiệm ngay (Try Now)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Interactive TikTok 9:16 Mockup Phone (5 cols) -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <span class="font-bold text-slate-800 text-xs mb-2">Bản xem trước TikTok 9:16 (Interactive):</span>
+                        
+                        <!-- Phone Frame -->
+                        <div class="w-[240px] h-[450px] bg-black rounded-[36px] p-2.5 shadow-2xl border-4 border-slate-900 relative flex flex-col justify-between overflow-hidden text-white select-none">
+                            <!-- Dynamic Island Notch -->
+                            <div class="w-20 h-3.5 bg-slate-900 rounded-full mx-auto mb-1 flex items-center justify-center z-20"></div>
+
+                            <!-- Screen Video Simulation -->
+                            <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-950 flex flex-col items-center justify-center text-center p-3">
+                                <div class="w-20 h-20 rounded-full border-4 border-cyan-400/40 flex items-center justify-center animate-ping mb-2"></div>
+                                <div class="absolute text-4xl animate-bounce">💦</div>
+                                <div class="absolute bottom-28 font-mono text-[9px] text-cyan-300 font-bold bg-slate-900/80 px-2 py-0.5 rounded-full border border-cyan-500/30">
+                                    🔊 165Hz Speaker Eject
+                                </div>
+                            </div>
+
+                            <!-- Right Floating Action Rail -->
+                            <div class="absolute right-2.5 bottom-20 flex flex-col items-center gap-3.5 z-20">
+                                <!-- Creator Avatar with Follow (+) -->
+                                <div class="relative">
+                                    <div class="w-8 h-8 rounded-full bg-rose-600 border border-white flex items-center justify-center text-[10px] font-bold">SP</div>
+                                    <div class="absolute -bottom-1 left-2 w-4 h-4 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] font-black">+</div>
+                                </div>
+                                <!-- Like Heart Interactive -->
+                                <button onclick="ttWizardToggleLike()" class="flex flex-col items-center cursor-pointer group">
+                                    <span id="ttMockupHeart" class="text-xl group-hover:scale-125 transition">❤️</span>
+                                    <span id="ttMockupLikeCount" class="text-[9px] font-mono font-bold">142.5K</span>
+                                </button>
+                                <!-- Comment -->
+                                <div class="flex flex-col items-center">
+                                    <span class="text-xl">💬</span>
+                                    <span class="text-[9px] font-mono font-bold">3,842</span>
+                                </div>
+                                <!-- Share -->
+                                <div class="flex flex-col items-center">
+                                    <span class="text-xl">↗️</span>
+                                    <span class="text-[9px] font-mono font-bold">12.4K</span>
+                                </div>
+                                <!-- Rotating Vinyl Record -->
+                                <div class="w-7 h-7 rounded-full bg-slate-950 border-2 border-slate-700 flex items-center justify-center animate-spin text-[10px]">
+                                    🎵
+                                </div>
+                            </div>
+
+                            <!-- Bottom Caption & App Install Anchor Card -->
+                            <div class="relative z-20 space-y-1.5 p-2 bg-gradient-to-t from-black/95 via-black/70 to-transparent rounded-b-2xl">
+                                <div class="font-bold text-xs text-white flex items-center gap-1">
+                                    <span id="ttMockupHandle">@cleaner.soundwave.official</span>
+                                    <span class="text-cyan-400 text-[10px]">✓</span>
+                                </div>
+                                <p id="ttMockupCaption" class="text-[9px] text-slate-200 line-clamp-2 leading-tight">
+                                    Loa điện thoại bị vô nước rè rè? 💦 Dùng app này phát sóng âm 165Hz là đẩy sạch nước! #cleaner
+                                </p>
+                                <div class="text-[8px] text-slate-300 font-mono truncate flex items-center gap-1">
+                                    <span>🎵</span> <span id="ttMockupMusic">Original Sound - Phonk Water Bass</span>
+                                </div>
+                                <!-- App Anchor Card -->
+                                <div class="p-1.5 rounded-lg bg-slate-900/90 border border-slate-700 flex items-center justify-between gap-1 shadow-md">
+                                    <div class="flex items-center gap-1.5">
+                                        <div class="w-6 h-6 rounded bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold">🔊</div>
+                                        <div class="truncate">
+                                            <div class="text-[9px] font-bold text-white truncate">SoundWave Pro</div>
+                                            <div class="text-[7px] text-slate-400">Google Play</div>
+                                        </div>
+                                    </div>
+                                    <button id="ttMockupCta" class="px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white font-bold text-[9px] flex-shrink-0 cursor-pointer shadow-xs">
+                                        Tải xuống
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Navigation Controls -->
+        <div class="h-14 px-5 bg-white border-t border-slate-200 flex items-center justify-between flex-shrink-0">
+            <button onclick="ttCloseCreateModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs transition cursor-pointer">
+                Đóng
+            </button>
+            <div class="flex items-center gap-3">
+                <button onclick="ttWizardPrevStep()" id="ttWBtnBack" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs transition cursor-pointer hidden">
+                    ← Quay lại
+                </button>
+                <button onclick="ttWizardNextStep()" id="ttWBtnNext" class="px-6 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition cursor-pointer shadow-md flex items-center gap-1.5">
+                    <span>Tiếp tục</span> <span>→</span>
+                </button>
+                <button onclick="ttWizardPublishModal()" id="ttWBtnPublish" class="px-6 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition cursor-pointer shadow-md hidden flex items-center gap-2">
+                    <span>🚀</span> <span>Gửi duyệt & Chạy TikTok Ads</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="fullscreen-tiktok" class="space-y-6">
                 <!-- Mission Prompt Box -->
                 <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xs">
                     <div class="space-y-1">
@@ -1093,7 +2024,10 @@
                         <span class="text-xs text-slate-600 font-mono">Quy chế kiểm duyệt: <b class="text-emerald-700">Tự động duyệt 100%</b></span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button onclick="ttResetWizard()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                        <button onclick="ttOpenCreateModal()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition flex items-center gap-2 cursor-pointer shadow-xs">
+    <span>+</span> <span>Tạo Chiến Dịch Mới (Wizard 3 Bước)</span>
+</button>
+<button onclick="ttResetWizard()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
                             🔄 Làm Mới
                         </button>
                     </div>
@@ -16292,6 +17226,429 @@ function renderSpyCompetitorCards() {
         </div>
     `).join('');
 }
+
+
+/* =========================================================================================
+   AUTHENTIC 1:1 CAMPAIGN CREATION SIMULATORS LOGIC (META, GOOGLE, TIKTOK)
+   ========================================================================================= */
+
+// --- META ADS OBJECTIVE MODAL (STEP 0) ---
+let metaSelectedObjective = 'app_promotion';
+let metaSelectedAppType = 'aaa';
+
+function metaOpenObjectiveModal() {
+    const m = document.getElementById('metaObjectiveModal');
+    if (m) m.classList.remove('hidden');
+}
+
+function metaCloseObjectiveModal() {
+    const m = document.getElementById('metaObjectiveModal');
+    if (m) m.classList.add('hidden');
+}
+
+function metaSelectObjective(obj) {
+    metaSelectedObjective = obj;
+    const box = document.getElementById('metaAppCampaignTypeBox');
+    if (box) {
+        if (obj === 'app_promotion') box.classList.remove('hidden');
+        else box.classList.add('hidden');
+    }
+}
+
+function metaConfirmObjective() {
+    metaCloseObjectiveModal();
+    const m = document.getElementById('metaCreateModal');
+    if (m) m.classList.remove('hidden');
+    metaWizardSetStep(1);
+    metaWizardUpdateMockup();
+}
+
+// --- GOOGLE ADS 5-STEP CAMPAIGN WIZARD ---
+let gadsCurrentStep = 1;
+
+function gadsOpenCreateModal() {
+    const m = document.getElementById('gadsCreateModal');
+    if (m) m.classList.remove('hidden');
+    gadsWizardSetStep(1);
+    gadsWizardCheckBudgetRule();
+    gadsWizardRecalcStrength();
+}
+
+function gadsCloseCreateModal() {
+    const m = document.getElementById('gadsCreateModal');
+    if (m) m.classList.add('hidden');
+}
+
+function gadsWizardSetStep(step) {
+    gadsCurrentStep = step;
+    [1, 2, 3, 4, 5].forEach(s => {
+        const box = document.getElementById(`gadsStepBox${s}`);
+        const tab = document.getElementById(`gadsStepTab${s}`);
+        if (box) {
+            if (s === step) box.classList.remove('hidden');
+            else box.classList.add('hidden');
+        }
+        if (tab) {
+            const firstSpan = tab.querySelector('span:first-child');
+            if (s === step) {
+                tab.className = "flex items-center gap-1.5 text-indigo-600 font-bold border-b-2 border-indigo-600 pb-1 cursor-pointer whitespace-nowrap";
+                if (firstSpan) {
+                    firstSpan.className = "w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px]";
+                    firstSpan.innerText = s;
+                }
+            } else if (s < step) {
+                tab.className = "flex items-center gap-1.5 text-emerald-600 font-bold pb-1 cursor-pointer whitespace-nowrap";
+                if (firstSpan) {
+                    firstSpan.className = "w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-[10px] font-bold";
+                    firstSpan.innerText = "✓";
+                }
+            } else {
+                tab.className = "flex items-center gap-1.5 text-slate-500 hover:text-slate-900 pb-1 cursor-pointer whitespace-nowrap";
+                if (firstSpan) {
+                    firstSpan.className = "w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[10px]";
+                    firstSpan.innerText = s;
+                }
+            }
+        }
+    });
+
+    const btnBack = document.getElementById('gadsWBtnBack');
+    const btnNext = document.getElementById('gadsWBtnNext');
+    const btnPublish = document.getElementById('gadsWBtnPublish');
+
+    if (btnBack) {
+        if (step > 1) btnBack.classList.remove('hidden');
+        else btnBack.classList.add('hidden');
+    }
+    if (btnNext) {
+        if (step < 5) btnNext.classList.remove('hidden');
+        else btnNext.classList.add('hidden');
+    }
+    if (btnPublish) {
+        if (step === 5) btnPublish.classList.remove('hidden');
+        else btnPublish.classList.add('hidden');
+    }
+
+    if (step === 5) {
+        const name = document.getElementById('gadsWizardCampName')?.value || '[Google_ACi] Android_US_TargetCPI_Test_v1';
+        const budget = parseFloat(document.getElementById('gadsWizardBudget')?.value) || 100.0;
+        const cpi = parseFloat(document.getElementById('gadsWizardTargetCpi')?.value) || 0.80;
+
+        const revName = document.getElementById('gadsWRevName');
+        const revBudget = document.getElementById('gadsWRevBudget');
+        const revCpi = document.getElementById('gadsWRevCpi');
+
+        if (revName) revName.innerText = name;
+        if (revBudget) revBudget.innerText = `$${budget.toFixed(2)} / ngày`;
+        if (revCpi) revCpi.innerText = `Target CPI: $${cpi.toFixed(2)}`;
+    }
+}
+
+function gadsWizardNextStep() {
+    if (gadsCurrentStep < 5) gadsWizardSetStep(gadsCurrentStep + 1);
+}
+
+function gadsWizardPrevStep() {
+    if (gadsCurrentStep > 1) gadsWizardSetStep(gadsCurrentStep - 1);
+}
+
+function gadsWizardCheckBudgetRule() {
+    const budget = parseFloat(document.getElementById('gadsWizardBudget')?.value) || 100.0;
+    const cpi = parseFloat(document.getElementById('gadsWizardTargetCpi')?.value) || 0.80;
+    const ratio = budget / (cpi || 0.01);
+
+    const badge = document.getElementById('gadsWizardRatioBadge');
+    const bar = document.getElementById('gadsWizardRatioBar');
+    const text = document.getElementById('gadsWizardRatioText');
+    const meter = document.getElementById('gadsWizardBudgetMeter');
+
+    if (!badge || !bar || !text || !meter) return;
+
+    badge.innerText = `${Math.round(ratio)}x Target CPI`;
+    const pct = Math.min(100, Math.round((ratio / 50) * 100));
+    bar.style.width = `${pct}%`;
+
+    if (ratio >= 50) {
+        meter.className = "p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs space-y-2";
+        bar.className = "h-full bg-emerald-600 rounded-full transition-all duration-300";
+        text.className = "text-[11px] leading-relaxed text-emerald-900";
+        text.innerHTML = `Tuyệt vời! Ngân sách $${budget.toFixed(2)}/ngày đạt <b>${Math.round(ratio)}x Target CPI</b> ($${cpi.toFixed(2)}). Đã vượt xa ngưỡng tối thiểu 50x Target CPI ($${(cpi*50).toFixed(2)}/ngày) theo khuyến nghị chính thức của Google để thuật toán máy học thu thập đủ 50 lượt chuyển đổi/tuần và vượt qua Learning Phase!`;
+    } else {
+        meter.className = "p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs space-y-2";
+        bar.className = "h-full bg-amber-500 rounded-full transition-all duration-300";
+        text.className = "text-[11px] leading-relaxed text-amber-900";
+        text.innerHTML = `⚠️ Cảnh báo ngân sách máy học: Ngân sách $${budget.toFixed(2)}/ngày chỉ đạt <b>${Math.round(ratio)}x Target CPI</b> (< 50x). Với lượng chuyển đổi < 50 lượt/tuần, chiến dịch có nguy cơ kẹt ở trạng thái 'Learning - Biến động giá thầu'. Khuyến nghị ngân sách tối thiểu: <b>$${(cpi*50).toFixed(2)}/ngày</b>.`;
+    }
+}
+
+function gadsWizardRecalcStrength() {
+    const h1 = document.getElementById('gadsWH1')?.value.trim() || '';
+    const h2 = document.getElementById('gadsWH2')?.value.trim() || '';
+    const h3 = document.getElementById('gadsWH3')?.value.trim() || '';
+    const d1 = document.getElementById('gadsWD1')?.value.trim() || '';
+    const d2 = document.getElementById('gadsWD2')?.value.trim() || '';
+    const vp = document.getElementById('gadsWVPort')?.value.trim() || '';
+    const vl = document.getElementById('gadsWVLand')?.value.trim() || '';
+
+    let score = 0;
+    if (h1) score += 20;
+    if (h2) score += 15;
+    if (h3) score += 10;
+    if (d1) score += 20;
+    if (d2) score += 15;
+    if (vp) score += 10;
+    if (vl) score += 10;
+
+    const label = document.getElementById('gadsWAdStrengthLabel');
+    if (!label) return;
+
+    if (score >= 80) {
+        label.className = "text-xs font-black text-emerald-600";
+        label.innerText = "RẤT TỐT (EXCELLENT)";
+    } else if (score >= 60) {
+        label.className = "text-xs font-black text-blue-600";
+        label.innerText = "TỐT (GOOD)";
+    } else if (score >= 40) {
+        label.className = "text-xs font-black text-amber-600";
+        label.innerText = "TRUNG BÌNH (AVERAGE)";
+    } else {
+        label.className = "text-xs font-black text-rose-600";
+        label.innerText = "KÉM (POOR)";
+    }
+
+    const pTitle = document.getElementById('gadsWPrevPlayTitle');
+    const pDesc = document.getElementById('gadsWPrevPlayDesc');
+    const sTitle = document.getElementById('gadsWPrevSearchTitle');
+    const sDesc = document.getElementById('gadsWPrevSearchDesc');
+
+    if (pTitle && h1) pTitle.innerText = h1;
+    if (pDesc && d1) pDesc.innerText = d1;
+    if (sTitle && h1) sTitle.innerText = `${h1} - ${h2 || 'Tải Ngay'}`;
+    if (sDesc && d1) sDesc.innerText = d1;
+}
+
+function gadsWizardSetPrev(tab) {
+    const boxPlay = document.getElementById('gadsWBoxPlay');
+    const boxSearch = document.getElementById('gadsWBoxSearch');
+    const boxShorts = document.getElementById('gadsWBoxShorts');
+
+    const tabPlay = document.getElementById('gadsWTabPlay');
+    const tabSearch = document.getElementById('gadsWTabSearch');
+    const tabShorts = document.getElementById('gadsWTabShorts');
+
+    if (boxPlay) boxPlay.classList.add('hidden');
+    if (boxSearch) boxSearch.classList.add('hidden');
+    if (boxShorts) boxShorts.classList.add('hidden');
+
+    if (tabPlay) tabPlay.className = "px-2 py-1 rounded text-slate-600";
+    if (tabSearch) tabSearch.className = "px-2 py-1 rounded text-slate-600";
+    if (tabShorts) tabShorts.className = "px-2 py-1 rounded text-slate-600";
+
+    if (tab === 'play' && boxPlay) {
+        boxPlay.classList.remove('hidden');
+        if (tabPlay) tabPlay.className = "px-2 py-1 rounded bg-indigo-50 text-indigo-700 font-bold";
+    } else if (tab === 'search' && boxSearch) {
+        boxSearch.classList.remove('hidden');
+        if (tabSearch) tabSearch.className = "px-2 py-1 rounded bg-indigo-50 text-indigo-700 font-bold";
+    } else if (tab === 'shorts' && boxShorts) {
+        boxShorts.classList.remove('hidden');
+        if (tabShorts) tabShorts.className = "px-2 py-1 rounded bg-indigo-50 text-indigo-700 font-bold";
+    }
+}
+
+function gadsWizardPublishModal() {
+    const name = document.getElementById('gadsWizardCampName')?.value.trim() || '[Google_ACi] Android_US_TargetCPI_Test_v1';
+    const budget = parseFloat(document.getElementById('gadsWizardBudget')?.value) || 100.0;
+    const cpi = parseFloat(document.getElementById('gadsWizardTargetCpi')?.value) || 0.80;
+
+    const btn = document.getElementById('gadsWBtnPublish');
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span>⏳</span> <span>Đang xác thực Google Ads API...</span>`;
+    }
+
+    setTimeout(() => {
+        labGadsCampaigns.unshift({
+            id: 'c_' + Date.now(),
+            name: name,
+            type: 'AC v1.0 (Installs)',
+            budget: budget,
+            target: `Target CPI: $${cpi.toFixed(2)}`,
+            spend: 0,
+            installs: 0,
+            cpi: cpi,
+            status: 'active'
+        });
+
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = `<span>🚀</span> <span>Xuất bản chiến dịch Google Ads</span>`;
+        }
+
+        gadsCloseCreateModal();
+        renderGAdsLabCampaigns();
+
+        alert(`🎉 XUẤT BẢN THÀNH CÔNG!
+Chiến dịch Google Ads '${name}' đã được triển khai trên hệ thống.
+Google Smart Bidding đã kích hoạt trên CH Play, Google Search và YouTube Shorts với ngân sách $${budget.toFixed(2)}/ngày.`);
+    }, 1200);
+}
+
+// --- TIKTOK ADS 3-STEP CAMPAIGN WIZARD ---
+let ttCurrentStep = 1;
+let ttLikeActive = false;
+
+function ttOpenCreateModal() {
+    const m = document.getElementById('ttCreateModal');
+    if (m) m.classList.remove('hidden');
+    ttWizardSetStep(1);
+    ttWizardUpdateMockup();
+}
+
+function ttCloseCreateModal() {
+    const m = document.getElementById('ttCreateModal');
+    if (m) m.classList.add('hidden');
+}
+
+function ttWizardSetStep(step) {
+    ttCurrentStep = step;
+    [1, 2, 3].forEach(s => {
+        const box = document.getElementById(`ttStepBox${s}`);
+        const tab = document.getElementById(`ttStepTab${s}`);
+        if (box) {
+            if (s === step) box.classList.remove('hidden');
+            else box.classList.add('hidden');
+        }
+        if (tab) {
+            const firstSpan = tab.querySelector('span:first-child');
+            if (s === step) {
+                tab.className = "flex items-center gap-2 text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1 cursor-pointer";
+                if (firstSpan) {
+                    firstSpan.className = "w-5 h-5 rounded-full bg-cyan-400 text-slate-900 flex items-center justify-center text-[10px] font-black";
+                    firstSpan.innerText = s;
+                }
+            } else if (s < step) {
+                tab.className = "flex items-center gap-2 text-emerald-400 font-bold pb-1 cursor-pointer";
+                if (firstSpan) {
+                    firstSpan.className = "w-5 h-5 rounded-full bg-emerald-500 text-slate-900 flex items-center justify-center text-[10px] font-black";
+                    firstSpan.innerText = "✓";
+                }
+            } else {
+                tab.className = "flex items-center gap-2 text-slate-400 hover:text-white pb-1 cursor-pointer";
+                if (firstSpan) {
+                    firstSpan.className = "w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center text-[10px] font-black";
+                    firstSpan.innerText = s;
+                }
+            }
+        }
+    });
+
+    const btnBack = document.getElementById('ttWBtnBack');
+    const btnNext = document.getElementById('ttWBtnNext');
+    const btnPublish = document.getElementById('ttWBtnPublish');
+
+    if (btnBack) {
+        if (step > 1) btnBack.classList.remove('hidden');
+        else btnBack.classList.add('hidden');
+    }
+    if (btnNext) {
+        if (step < 3) btnNext.classList.remove('hidden');
+        else btnNext.classList.add('hidden');
+    }
+    if (btnPublish) {
+        if (step === 3) btnPublish.classList.remove('hidden');
+        else btnPublish.classList.add('hidden');
+    }
+}
+
+function ttWizardNextStep() {
+    if (ttCurrentStep < 3) ttWizardSetStep(ttCurrentStep + 1);
+}
+
+function ttWizardPrevStep() {
+    if (ttCurrentStep > 1) ttWizardSetStep(ttCurrentStep - 1);
+}
+
+function ttWizardSyncBudget(val) {
+    const disp = document.getElementById('ttWizardBudgetDisplay');
+    if (disp) disp.innerText = `$${parseFloat(val).toFixed(2)} / ngày`;
+}
+
+function ttWizardUpdateMockup() {
+    const handle = document.getElementById('ttWizardCreatorHandle')?.value || '@cleaner.soundwave.official';
+    const caption = document.getElementById('ttWizardCaption')?.value || '';
+    const music = document.getElementById('ttWizardMusic')?.value || 'Original Sound';
+    const cta = document.getElementById('ttWizardCta')?.value || 'Tải xuống';
+
+    const mHandle = document.getElementById('ttMockupHandle');
+    const mCap = document.getElementById('ttMockupCaption');
+    const mMusic = document.getElementById('ttMockupMusic');
+    const mCta = document.getElementById('ttMockupCta');
+
+    if (mHandle) mHandle.innerText = handle;
+    if (mCap) mCap.innerText = caption;
+    if (mMusic) mMusic.innerText = music;
+    if (mCta) mCta.innerText = cta;
+}
+
+function ttWizardToggleLike() {
+    ttLikeActive = !ttLikeActive;
+    const countEl = document.getElementById('ttMockupLikeCount');
+    const heartEl = document.getElementById('ttMockupHeart');
+
+    if (ttLikeActive) {
+        if (countEl) countEl.innerText = '142.6K';
+        if (heartEl) {
+            heartEl.innerText = '💖';
+            heartEl.classList.add('scale-125');
+        }
+    } else {
+        if (countEl) countEl.innerText = '142.5K';
+        if (heartEl) {
+            heartEl.innerText = '❤️';
+            heartEl.classList.remove('scale-125');
+        }
+    }
+}
+
+function ttWizardPublishModal() {
+    const name = document.getElementById('ttWizardCampName')?.value.trim() || '[TikTok_App] US_Tier1_SoundWave_Spark_v1';
+    const btn = document.getElementById('ttWBtnPublish');
+
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span>⏳</span> <span>Đang kiểm duyệt chính sách TikTok AI...</span>`;
+    }
+
+    setTimeout(() => {
+        ttCampaigns.unshift({
+            id: 'tt_' + Date.now(),
+            name: name,
+            objective: 'App Promotion (Spark Ads)',
+            budget: 50.0,
+            spend: 0,
+            impressions: 0,
+            clicks: 0,
+            conversions: 0,
+            cpa: 0,
+            cvr: '12.4%',
+            status: 'active'
+        });
+
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = `<span>🚀</span> <span>Gửi duyệt & Chạy TikTok Ads</span>`;
+        }
+
+        ttCloseCreateModal();
+        renderTTCampaigns();
+
+        alert(`🎉 XUẤT BẢN THÀNH CÔNG!
+Chiến dịch TikTok Ads '${name}' đã được duyệt chính sách tự động.
+Video Spark Ads kết nối kênh Creator '@cleaner.soundwave.official' đã sẵn sàng phân phối trên TikTok For You Feed.`);
+    }, 1200);
+}
+
 </script>
 </body>
 </html>
