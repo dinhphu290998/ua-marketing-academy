@@ -17620,20 +17620,21 @@ function ttWizardPublishModal() {
         btn.innerHTML = `<span>⏳</span> <span>Đang kiểm duyệt chính sách TikTok AI...</span>`;
     }
 
+    const budget = parseFloat(document.querySelector('#ttStepBox2 input[type="range"]')?.value) || 50.0;
     setTimeout(() => {
-        ttCampaigns.unshift({
+        labTTCampaigns.unshift({
             id: 'tt_' + Date.now(),
             name: name,
-            objective: 'App Promotion (Spark Ads)',
-            budget: 50.0,
+            status: 'active',
+            budget: budget,
             spend: 0,
-            impressions: 0,
-            clicks: 0,
-            conversions: 0,
-            cpa: 0,
-            cvr: '12.4%',
-            status: 'active'
+            installs: 0,
+            cpi: 0.20,
+            vtr2s: '72.4%',
+            vtr6s: '39.1%',
+            cvr: '5.6%'
         });
+        window.ttCampaigns = labTTCampaigns;
 
         if (btn) {
             btn.disabled = false;
