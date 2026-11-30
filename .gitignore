@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.gemini/
+scratch/
+.env
+.venv/
+env/
+.vercel
