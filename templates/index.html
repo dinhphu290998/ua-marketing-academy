@@ -388,38 +388,54 @@
                                 <svg class="w-6 h-6" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18.5C5.5 18.5 3 15.2 3 11.8C3 7.6 6 4.5 9.6 4.5C13.5 4.5 16.2 8.2 18 11.5C19.8 8.2 22.5 4.5 26.4 4.5C30 4.5 33 7.6 33 11.8C33 15.2 30.5 18.5 26.5 18.5C22.8 18.5 20.1 15.4 18 12C15.9 15.4 13.2 18.5 9.5 18.5Z"/></svg>
                             </div>
                             <!-- Notifications bell with badge -->
-                            <button class="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer" title="Thông báo tài khoản">
+                            <button id="metaRailBtn_notifications" onclick="metaSwitchSidebarSection('notifications')" class="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer transition" title="Thông báo tài khoản">
+                                <span class="meta-rail-bar hidden absolute left-0 top-1 bottom-1 w-0.5 bg-[#1877f2] rounded-r"></span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                                 <span class="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-rose-600 text-white text-[8px] font-bold flex items-center justify-center">3</span>
                             </button>
                             <!-- Overview -->
-                            <button onclick="metaToggleChartDrawer()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer" title="Tổng quan về tài khoản">
+                            <button id="metaRailBtn_overview" onclick="metaSwitchSidebarSection('overview')" class="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer transition" title="Tổng quan về tài khoản">
+                                <span class="meta-rail-bar hidden absolute left-0 top-1 bottom-1 w-0.5 bg-[#1877f2] rounded-r"></span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                             </button>
                             <!-- Active Campaigns Icon -->
-                            <button class="p-2 rounded-lg bg-[#e7f3ff] text-[#1877f2] cursor-pointer relative" title="Chiến dịch">
-                                <span class="absolute left-0 top-1 bottom-1 w-0.5 bg-[#1877f2] rounded-r"></span>
+                            <button id="metaRailBtn_campaigns" onclick="metaSwitchSidebarSection('campaigns')" class="relative p-2 rounded-lg bg-[#e7f3ff] text-[#1877f2] cursor-pointer transition" title="Chiến dịch">
+                                <span class="meta-rail-bar absolute left-0 top-1 bottom-1 w-0.5 bg-[#1877f2] rounded-r"></span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 4h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                             </button>
                             <!-- Ad Reporting -->
-                            <button onclick="metaToggleChartDrawer()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer" title="Báo cáo quảng cáo">
+                            <button id="metaRailBtn_reporting" onclick="metaSwitchSidebarSection('reporting')" class="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer transition" title="Báo cáo quảng cáo">
+                                <span class="meta-rail-bar hidden absolute left-0 top-1 bottom-1 w-0.5 bg-[#1877f2] rounded-r"></span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                             </button>
                             <!-- Audiences -->
-                            <button class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer" title="Đối tượng">
+                            <button id="metaRailBtn_audiences" onclick="metaSwitchSidebarSection('audiences')" class="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer transition" title="Đối tượng">
+                                <span class="meta-rail-bar hidden absolute left-0 top-1 bottom-1 w-0.5 bg-[#1877f2] rounded-r"></span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                             </button>
                             <!-- Billing -->
-                            <button class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer" title="Lập hóa đơn và thanh toán">
+                            <button id="metaRailBtn_billing" onclick="metaSwitchSidebarSection('billing')" class="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer transition" title="Lập hóa đơn và thanh toán">
+                                <span class="meta-rail-bar hidden absolute left-0 top-1 bottom-1 w-0.5 bg-[#1877f2] rounded-r"></span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
                             </button>
                             <!-- All tools 3 lines -->
-                            <button class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer" title="Tất cả công cụ">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                            </button>
+                            <div class="relative">
+                                <button onclick="metaToggleAllToolsMenu()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer transition" title="Tất cả công cụ">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                                </button>
+                                <div id="metaAllToolsPopover" class="hidden absolute left-12 top-0 w-56 bg-white rounded-xl shadow-xl border border-slate-200 p-2 z-40 text-xs space-y-1">
+                                    <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Tất cả công cụ Meta</div>
+                                    <button onclick="metaSwitchSidebarSection('campaigns'); metaToggleAllToolsMenu();" class="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-slate-100 font-semibold text-slate-800 cursor-pointer">Trình quản lý quảng cáo</button>
+                                    <button onclick="metaSwitchSidebarSection('overview'); metaToggleAllToolsMenu();" class="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-slate-100 font-medium text-slate-700 cursor-pointer">Tổng quan tài khoản</button>
+                                    <button onclick="metaSwitchSidebarSection('reporting'); metaToggleAllToolsMenu();" class="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-slate-100 font-medium text-slate-700 cursor-pointer">Báo cáo quảng cáo</button>
+                                    <button onclick="metaSwitchSidebarSection('audiences'); metaToggleAllToolsMenu();" class="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-slate-100 font-medium text-slate-700 cursor-pointer">Đối tượng (Audiences)</button>
+                                    <button onclick="metaSwitchSidebarSection('billing'); metaToggleAllToolsMenu();" class="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-slate-100 font-medium text-slate-700 cursor-pointer">Lập hóa đơn &amp; thanh toán</button>
+                                    <button onclick="metaSwitchSidebarSection('settings'); metaToggleAllToolsMenu();" class="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-slate-100 font-medium text-slate-700 cursor-pointer">Cài đặt tài khoản</button>
+                                </div>
+                            </div>
                         </div>
                         <div class="flex flex-col items-center gap-2">
-                            <button class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" title="Cài đặt tài khoản quảng cáo"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg></button>
+                            <button id="metaRailBtn_settings" onclick="metaSwitchSidebarSection('settings')" class="relative p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" title="Cài đặt tài khoản quảng cáo"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg></button>
                             <button class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" title="Trợ giúp"><span class="w-4 h-4 rounded-full border border-slate-400 flex items-center justify-center text-[10px] font-bold">?</span></button>
                         </div>
                     </div>
@@ -429,7 +445,7 @@
                         <!-- TOP BAR (Exact adsmanager.facebook.com) -->
                         <div class="h-13 px-4 bg-white border-b border-slate-200 flex items-center justify-between gap-3 flex-shrink-0">
                             <div class="flex items-center gap-2.5">
-                                <span class="font-extrabold text-slate-900 text-[15px]">Chiến dịch</span>
+                                <span id="metaTopBarSectionTitle" class="font-extrabold text-slate-900 text-[15px]">Chiến dịch</span>
                                 <!-- Account Selector Dropdown -->
                                 <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-slate-300 hover:bg-slate-50 cursor-pointer text-xs transition bg-white">
                                     <span class="w-4 h-4 rounded bg-[#1877f2] text-white flex items-center justify-center text-[9px] font-black">UA</span>
@@ -461,6 +477,7 @@
                             </div>
                         </div>
 
+<div id="metaMainCampaignsWorkspace" class="flex-1 flex flex-col overflow-hidden">
                         <!-- FILTER PILLS ROW (Working live status filters!) -->
                         <div class="px-4 py-2 bg-[#f5f6f7] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
                             <div class="flex flex-wrap items-center gap-1.5">
@@ -520,8 +537,8 @@
                                 <button onclick="metaToggleChartDrawer()" class="px-3 py-1.5 rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold cursor-pointer flex items-center gap-1">
                                     <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg> <span>Xem biểu đồ</span>
                                 </button>
-                                <button class="px-3 py-1.5 rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium cursor-pointer hidden md:flex items-center gap-1">
-                                    <span>🧪</span> <span>Thử nghiệm A/B</span>
+                                <button onclick="metaOpenObjectiveModal()" class="px-3 py-1.5 rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium cursor-pointer hidden md:flex items-center gap-1">
+                                    <span>Thử nghiệm A/B</span>
                                 </button>
                             </div>
                             <div class="flex items-center gap-1.5">
@@ -614,6 +631,153 @@
                                 </tfoot>
                             </table>
                         </div>
+                        </div>
+
+                        <!-- ================= META SUB-VIEW: TỔNG QUAN TÀI KHOẢN ================= -->
+                        <div id="metaSubView_overview" class="hidden flex-1 overflow-y-auto p-5 bg-[#f0f2f5] space-y-4 custom-scrollbar">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-base font-bold text-slate-900">Tổng quan về tài khoản</h3>
+                                    <p class="text-xs text-slate-500">UA App Studio Global (880893620967813) · Dữ liệu 7 ngày gần nhất</p>
+                                </div>
+                                <button onclick="metaSwitchSidebarSection('campaigns')" class="px-3 py-1.5 rounded-md bg-[#1877f2] text-white font-semibold text-xs cursor-pointer">Về bảng Chiến dịch</button>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200"><div class="text-[11px] text-slate-500">Điểm cơ hội tài khoản</div><div class="text-2xl font-bold text-[#1877f2] font-mono mt-1">100 / 100</div><div class="text-[11px] text-emerald-700 mt-1">Tối ưu chuẩn Advantage+ App</div></div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200"><div class="text-[11px] text-slate-500">Tổng chi tiêu 7 ngày</div><div class="text-2xl font-bold text-slate-900 font-mono mt-1">2,432,550 ₫</div><div class="text-[11px] text-slate-500 mt-1">2 chiến dịch đang phân phối</div></div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200"><div class="text-[11px] text-slate-500">Tổng lượt cài đặt App</div><div class="text-2xl font-bold text-slate-900 font-mono mt-1">1,124</div><div class="text-[11px] text-emerald-700 mt-1">CPI trung bình: $0.22</div></div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200"><div class="text-[11px] text-slate-500">Trạng thái Học máy</div><div class="text-lg font-bold text-emerald-700 mt-1">Đang hoạt động tốt</div><div class="text-[11px] text-slate-500 mt-1">0 nhóm quảng cáo Learning Limited</div></div>
+                            </div>
+                            <div class="bg-white rounded-lg border border-slate-200 p-4 space-y-3">
+                                <div class="font-bold text-slate-900 text-sm">Khuyến nghị tối ưu hóa tài khoản</div>
+                                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                                    <div>
+                                        <div class="font-semibold text-slate-900">Bật SKAdNetwork 4.0 cho ứng dụng iOS</div>
+                                        <div class="text-[11px] text-slate-500">Kết nối Conversion Value Schema từ Adjust MMP để cải thiện đo lường ROAS D7 trên iOS 16+.</div>
+                                    </div>
+                                    <button onclick="this.innerText='Đã áp dụng'; this.disabled=true; this.className='px-3 py-1.5 rounded-md bg-emerald-100 text-emerald-800 font-semibold text-xs';" class="px-3 py-1.5 rounded-md bg-[#1877f2] hover:bg-blue-600 text-white font-semibold text-xs cursor-pointer shrink-0">Áp dụng</button>
+                                </div>
+                                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                                    <div>
+                                        <div class="font-semibold text-slate-900">Tự động hóa Vị trí quảng cáo Advantage+ (Reels + Audience Network)</div>
+                                        <div class="text-[11px] text-slate-500">Ước tính giảm 18%–23% CPI bằng cách mở rộng nguồn tồn kho video dọc 9:16.</div>
+                                    </div>
+                                    <button onclick="this.innerText='Đã áp dụng'; this.disabled=true; this.className='px-3 py-1.5 rounded-md bg-emerald-100 text-emerald-800 font-semibold text-xs';" class="px-3 py-1.5 rounded-md bg-[#1877f2] hover:bg-blue-600 text-white font-semibold text-xs cursor-pointer shrink-0">Áp dụng</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ================= META SUB-VIEW: THÔNG BÁO (3) ================= -->
+                        <div id="metaSubView_notifications" class="hidden flex-1 overflow-y-auto p-5 bg-[#f0f2f5] space-y-4 custom-scrollbar">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-base font-bold text-slate-900">Thông báo tài khoản quảng cáo</h3>
+                                <button onclick="metaSwitchSidebarSection('campaigns')" class="px-3 py-1.5 rounded-md border border-slate-300 bg-white text-slate-700 font-semibold text-xs cursor-pointer">Đóng</button>
+                            </div>
+                            <div class="bg-white rounded-lg border border-slate-200 divide-y divide-slate-100">
+                                <div class="p-4 flex items-start justify-between gap-3 bg-blue-50/40">
+                                    <div><div class="font-bold text-slate-900">Quảng cáo đã được phê duyệt</div><div class="text-xs text-slate-600 mt-0.5">Quảng cáo "VID01_9x16_WaterEject165Hz" trong chiến dịch [AAA] US Tier 1 đã vượt qua kiểm duyệt và đang phân phối.</div><div class="text-[10px] text-slate-400 mt-1">15 phút trước</div></div>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-[10px] shrink-0">Đã duyệt</span>
+                                </div>
+                                <div class="p-4 flex items-start justify-between gap-3 bg-blue-50/40">
+                                    <div><div class="font-bold text-slate-900">Chiến dịch đã thoát giai đoạn Học máy (Learning Phase)</div><div class="text-xs text-slate-600 mt-0.5">Nhóm quảng cáo "US_Broad_18-55_Android10Plus" đã đạt đủ 50 lượt cài đặt ứng dụng trong tuần qua.</div><div class="text-[10px] text-slate-400 mt-1">2 giờ trước</div></div>
+                                    <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold text-[10px] shrink-0">Hiệu suất</span>
+                                </div>
+                                <div class="p-4 flex items-start justify-between gap-3">
+                                    <div><div class="font-bold text-slate-900">Thanh toán tự động thành công</div><div class="text-xs text-slate-600 mt-0.5">Hóa đơn 2,500,000 ₫ đã được thanh toán qua thẻ Visa •••• 4242. Ngưỡng thanh toán mới được nâng lên 2,622,177 ₫.</div><div class="text-[10px] text-slate-400 mt-1">Hôm qua lúc 23:14</div></div>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[10px] shrink-0">Thanh toán</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ================= META SUB-VIEW: BÁO CÁO QUẢNG CÁO ================= -->
+                        <div id="metaSubView_reporting" class="hidden flex-1 overflow-y-auto p-5 bg-[#f0f2f5] space-y-4 custom-scrollbar">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-base font-bold text-slate-900">Báo cáo quảng cáo (Ads Reporting)</h3>
+                                    <p class="text-xs text-slate-500">Phân rã số liệu theo Vị trí hiển thị (Placement) &amp; Quốc gia (Country)</p>
+                                </div>
+                                <button onclick="alert('Đã xuất file báo cáo Meta_App_Reporting_2026.csv thành công!')" class="px-3.5 py-1.5 rounded-md bg-white border border-slate-300 text-slate-800 font-semibold text-xs cursor-pointer hover:bg-slate-50">Xuất CSV</button>
+                            </div>
+                            <div class="bg-white rounded-lg border border-slate-200 overflow-hidden">
+                                <table class="w-full text-left text-xs border-collapse">
+                                    <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600">
+                                        <tr><th class="p-3">Vị trí hiển thị (Placement)</th><th class="p-3 text-right">Chi tiêu</th><th class="p-3 text-right">Hiển thị</th><th class="p-3 text-right">CTR</th><th class="p-3 text-right">Cài đặt App</th><th class="p-3 text-right">CPI</th><th class="p-3 text-right">ROAS D7</th></tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 font-mono">
+                                        <tr class="hover:bg-slate-50"><td class="p-3 font-sans font-semibold text-slate-900">Instagram Reels (9:16)</td><td class="p-3 text-right">1,120,000 ₫</td><td class="p-3 text-right">114,200</td><td class="p-3 text-right text-blue-700">2.84%</td><td class="p-3 text-right font-bold">580</td><td class="p-3 text-right text-emerald-700 font-bold">$0.19</td><td class="p-3 text-right text-emerald-700 font-bold">134.2%</td></tr>
+                                        <tr class="hover:bg-slate-50"><td class="p-3 font-sans font-semibold text-slate-900">Facebook Mobile Feed</td><td class="p-3 text-right">790,000 ₫</td><td class="p-3 text-right">82,450</td><td class="p-3 text-right text-blue-700">2.15%</td><td class="p-3 text-right font-bold">342</td><td class="p-3 text-right">$0.23</td><td class="p-3 text-right text-emerald-700 font-bold">115.0%</td></tr>
+                                        <tr class="hover:bg-slate-50"><td class="p-3 font-sans font-semibold text-slate-900">Audience Network (Rewarded Video)</td><td class="p-3 text-right">522,550 ₫</td><td class="p-3 text-right">98,100</td><td class="p-3 text-right text-blue-700">1.92%</td><td class="p-3 text-right font-bold">202</td><td class="p-3 text-right">$0.26</td><td class="p-3 text-right text-amber-700 font-bold">94.5%</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- ================= META SUB-VIEW: ĐỐI TƯỢNG (AUDIENCES) ================= -->
+                        <div id="metaSubView_audiences" class="hidden flex-1 overflow-y-auto p-5 bg-[#f0f2f5] space-y-4 custom-scrollbar">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-base font-bold text-slate-900">Đối tượng (Audiences)</h3>
+                                    <p class="text-xs text-slate-500">Quản lý Đối tượng tùy chỉnh từ Meta SDK / MMP &amp; Đối tượng tương tự (Lookalike)</p>
+                                </div>
+                                <button onclick="metaCreateSampleAudience()" class="px-3.5 py-1.5 rounded-md bg-[#1877f2] hover:bg-blue-600 text-white font-semibold text-xs cursor-pointer">+ Tạo đối tượng mới</button>
+                            </div>
+                            <div class="bg-white rounded-lg border border-slate-200 overflow-hidden">
+                                <table class="w-full text-left text-xs border-collapse">
+                                    <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600">
+                                        <tr><th class="p-3">Tên đối tượng</th><th class="p-3">Loại</th><th class="p-3">Nguồn dữ liệu</th><th class="p-3 text-right">Quy mô ước tính</th><th class="p-3">Trạng thái</th></tr>
+                                    </thead>
+                                    <tbody id="metaAudiencesBody" class="divide-y divide-slate-100">
+                                        <tr class="hover:bg-slate-50"><td class="p-3 font-semibold text-slate-900">Exclude_App_Installers_180d</td><td class="p-3 text-slate-600">Đối tượng tùy chỉnh (App Activity)</td><td class="p-3 font-mono text-[11px]">SoundWave Pro SDK</td><td class="p-3 text-right font-mono">482,000</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Sẵn sàng</span></td></tr>
+                                        <tr class="hover:bg-slate-50"><td class="p-3 font-semibold text-slate-900">LAL 1% (US) — Top Payers D7</td><td class="p-3 text-slate-600">Đối tượng tương tự (Lookalike)</td><td class="p-3 font-mono text-[11px]">fb_mobile_purchase</td><td class="p-3 text-right font-mono">2,450,000</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Sẵn sàng</span></td></tr>
+                                        <tr class="hover:bg-slate-50"><td class="p-3 font-semibold text-slate-900">LAL 2% (Tier 1) — High AdMob Viewers</td><td class="p-3 text-slate-600">Đối tượng tương tự (Lookalike)</td><td class="p-3 font-mono text-[11px]">AdImpression ≥ 15</td><td class="p-3 text-right font-mono">6,180,000</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Sẵn sàng</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- ================= META SUB-VIEW: LẬP HÓA ĐƠN & THANH TOÁN ================= -->
+                        <div id="metaSubView_billing" class="hidden flex-1 overflow-y-auto p-5 bg-[#f0f2f5] space-y-4 custom-scrollbar">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-base font-bold text-slate-900">Lập hóa đơn và thanh toán</h3>
+                                <button onclick="metaPayBalanceSim()" id="metaBtnPayNow" class="px-4 py-1.5 rounded-md bg-[#1877f2] hover:bg-blue-600 text-white font-semibold text-xs cursor-pointer">Thanh toán ngay</button>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="bg-white p-4 rounded-lg border border-slate-200"><div class="text-xs text-slate-500">Số dư hiện tại</div><div id="metaBillingBalance" class="text-2xl font-bold font-mono text-slate-900 mt-1">1,232,797 ₫</div><div class="text-[11px] text-slate-500 mt-1">Tự động trừ khi đạt ngưỡng</div></div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200"><div class="text-xs text-slate-500">Ngưỡng thanh toán hiện tại</div><div class="text-2xl font-bold font-mono text-emerald-700 mt-1">2,622,177 ₫</div><div class="text-[11px] text-slate-500 mt-1">Chu kỳ lập hóa đơn: Ngày 1 hàng tháng</div></div>
+                                <div class="bg-white p-4 rounded-lg border border-slate-200"><div class="text-xs text-slate-500">Phương thức thanh toán chính</div><div class="text-sm font-bold text-slate-900 mt-2">Visa Corporate •••• 4242</div><div class="text-[11px] text-emerald-700 mt-1">Đang hoạt động · Hết hạn 08/2029</div></div>
+                            </div>
+                            <div class="bg-white rounded-lg border border-slate-200 overflow-hidden">
+                                <div class="px-4 py-3 border-b border-slate-200 font-bold text-slate-900 text-xs">Lịch sử giao dịch gần đây</div>
+                                <table class="w-full text-left text-xs border-collapse">
+                                    <thead class="bg-slate-50 border-b border-slate-200 text-[11px] text-slate-600"><tr><th class="p-3">Mã giao dịch</th><th class="p-3">Ngày</th><th class="p-3 text-right">Số tiền</th><th class="p-3">Phương thức</th><th class="p-3">Trạng thái</th></tr></thead>
+                                    <tbody class="divide-y divide-slate-100 font-mono">
+                                        <tr><td class="p-3">TXN-884920142</td><td class="p-3">30/11/2026</td><td class="p-3 text-right font-bold">2,500,000 ₫</td><td class="p-3 font-sans">Visa •••• 4242</td><td class="p-3 font-sans"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Đã thanh toán</span></td></tr>
+                                        <tr><td class="p-3">TXN-884110029</td><td class="p-3">24/11/2026</td><td class="p-3 text-right font-bold">2,500,000 ₫</td><td class="p-3 font-sans">Visa •••• 4242</td><td class="p-3 font-sans"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Đã thanh toán</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- ================= META SUB-VIEW: CÀI ĐẶT TÀI KHOẢN ================= -->
+                        <div id="metaSubView_settings" class="hidden flex-1 overflow-y-auto p-5 bg-[#f0f2f5] space-y-4 custom-scrollbar">
+                            <h3 class="text-base font-bold text-slate-900">Cài đặt tài khoản quảng cáo</h3>
+                            <div class="bg-white rounded-lg border border-slate-200 p-5 space-y-3 text-xs">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-slate-100 pb-3">
+                                    <div><span class="text-slate-500 block">Tên tài khoản quảng cáo</span><b class="text-slate-900">UA App Studio Global</b></div>
+                                    <div><span class="text-slate-500 block">ID tài khoản quảng cáo</span><b class="font-mono text-slate-900">880893620967813</b></div>
+                                    <div><span class="text-slate-500 block">Múi giờ báo cáo</span><b class="text-slate-900">(GMT+07:00) Asia/Ho_Chi_Minh</b></div>
+                                    <div><span class="text-slate-500 block">Đơn vị tiền tệ</span><b class="text-slate-900">VND (₫) / Quy đổi USD</b></div>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-slate-900 mb-2">Kết nối Ứng dụng &amp; Đối tác đo lường (MMP)</div>
+                                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between">
+                                        <div><div class="font-semibold text-slate-900">SoundWave Pro (Meta App ID: 492817364512098)</div><div class="text-[11px] text-slate-500">Meta SDK v17.0 · Adjust S2S Postback · SKAN 4.0 Enabled</div></div>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-[10px]">Đang kết nối</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
 
@@ -2268,23 +2432,23 @@
             <button onclick="gadsOpenCreateModal()" id="gadsBtnToggleWizard" title="Tạo chiến dịch mới" class="w-10 h-10 rounded-full bg-white hover:bg-[#e8f0fe] border border-slate-300 shadow-sm text-[#1a73e8] flex items-center justify-center text-xl font-bold cursor-pointer transition mb-1">
                 +
             </button>
-            <button onclick="gadsSwitchConsoleView('campaigns')" class="w-12 py-1.5 rounded-lg bg-[#d3e3fd] text-[#041e49] flex flex-col items-center gap-0.5 cursor-pointer">
+<button id="gadsRail_campaigns" onclick="gadsSwitchConsoleView('campaigns')" class="w-12 py-1.5 rounded-lg bg-[#d3e3fd] text-[#041e49] flex flex-col items-center gap-0.5 cursor-pointer">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
                 <span class="text-[9px] font-bold">Chiến dịch</span>
             </button>
-            <button onclick="gadsSwitchConsoleView('assets')" class="w-12 py-1.5 rounded-lg hover:bg-slate-200/70 text-slate-600 flex flex-col items-center gap-0.5 cursor-pointer">
+            <button id="gadsRail_assets" onclick="gadsSwitchConsoleView('assets')" class="w-12 py-1.5 rounded-lg hover:bg-slate-200/70 text-slate-600 flex flex-col items-center gap-0.5 cursor-pointer">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/></svg>
                 <span class="text-[9px] font-semibold">Tài sản</span>
             </button>
-            <button class="w-12 py-1.5 rounded-lg hover:bg-slate-200/70 text-slate-600 flex flex-col items-center gap-0.5 cursor-pointer">
+            <button id="gadsRail_goals" onclick="gadsSwitchConsoleView('goals')" class="w-12 py-1.5 rounded-lg hover:bg-slate-200/70 text-slate-600 flex flex-col items-center gap-0.5 cursor-pointer">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
                 <span class="text-[9px] font-semibold">Mục tiêu</span>
             </button>
-            <button class="w-12 py-1.5 rounded-lg hover:bg-slate-200/70 text-slate-600 flex flex-col items-center gap-0.5 cursor-pointer">
+            <button id="gadsRail_tools" onclick="gadsSwitchConsoleView('tools')" class="w-12 py-1.5 rounded-lg hover:bg-slate-200/70 text-slate-600 flex flex-col items-center gap-0.5 cursor-pointer">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085"/></svg>
                 <span class="text-[9px] font-semibold">Công cụ</span>
             </button>
-            <button class="w-12 py-1.5 rounded-lg hover:bg-slate-200/70 text-slate-600 flex flex-col items-center gap-0.5 cursor-pointer">
+            <button id="gadsRail_billing" onclick="gadsSwitchConsoleView('billing')" class="w-12 py-1.5 rounded-lg hover:bg-slate-200/70 text-slate-600 flex flex-col items-center gap-0.5 cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg>
                 <span class="text-[9px] font-semibold">Thanh toán</span>
             </button>
@@ -2306,9 +2470,9 @@
                     <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold">5-5-2</span>
                 </button>
                 <div class="pt-3 px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Phân tích &amp; Đối tượng</div>
-                <button class="w-full px-3 py-1.5 rounded-r-full hover:bg-slate-100 text-slate-600 text-left cursor-pointer">Thông tin chi tiết</button>
-                <button class="w-full px-3 py-1.5 rounded-r-full hover:bg-slate-100 text-slate-600 text-left cursor-pointer">Đối tượng &amp; Vị trí</button>
-                <button class="w-full px-3 py-1.5 rounded-r-full hover:bg-slate-100 text-slate-600 text-left cursor-pointer">Đề xuất (96,4%)</button>
+                <button id="gadsNav_insights" onclick="gadsSwitchConsoleView('insights')" class="w-full px-3 py-2 rounded-r-full hover:bg-slate-100 text-slate-700 font-medium text-left flex items-center justify-between cursor-pointer">Thông tin chi tiết</button>
+                <button id="gadsNav_locations" onclick="gadsSwitchConsoleView('locations')" class="w-full px-3 py-2 rounded-r-full hover:bg-slate-100 text-slate-700 font-medium text-left flex items-center justify-between cursor-pointer">Đối tượng &amp; Vị trí</button>
+                <button id="gadsNav_recommendations" onclick="gadsSwitchConsoleView('recommendations')" class="w-full px-3 py-2 rounded-r-full hover:bg-slate-100 text-slate-700 font-medium text-left flex items-center justify-between cursor-pointer"><span id="gadsNavRecScore">Đề xuất (96,4%)</span></button>
             </div>
 
             <div class="p-2.5 mx-1 rounded-lg bg-[#f8f9fa] border border-slate-200 text-[10px] text-slate-600 space-y-1">
@@ -2338,7 +2502,7 @@
             <div class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
 
                 <!-- GOOGLE ADS SIGNATURE 4-COLOR KPI SCORECARDS + DUAL-LINE SVG CHART -->
-                <div class="bg-white rounded-lg border border-slate-200 shadow-2xs overflow-hidden">
+                <div id="gadsKpiChartCard" class="bg-white rounded-lg border border-slate-200 shadow-2xs overflow-hidden">
                     <!-- 4 Colored Scorecard Tabs -->
                     <div class="grid grid-cols-2 lg:grid-cols-4 border-b border-slate-200 divide-x divide-slate-200">
                         <!-- Metric 1: Blue (Installs) -->
@@ -2502,6 +2666,106 @@
                         <!-- Populated via renderGAdsAssetGrid() -->
                     </div>
                 </div>
+
+                <!-- ==================== VIEW 4: THÔNG TIN CHI TIẾT (INSIGHTS) ==================== -->
+                <div id="gadsView_insights" class="hidden bg-white rounded-lg border border-slate-200 shadow-2xs p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm">Thông tin chi tiết &amp; Phân bổ mạng hiển thị (Insights)</h3>
+                            <p class="text-[11px] text-slate-500">Tỷ trọng phân phối tự động của Google App Campaigns AI trên 4 hệ sinh thái Google.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                        <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50"><div class="text-slate-500">Google Play Store</div><div class="text-lg font-bold font-mono text-[#1a73e8] mt-1">44.2%</div><div class="text-[11px] text-slate-600 mt-0.5">CPI: $0.18 · CVR: 46.5%</div></div>
+                        <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50"><div class="text-slate-500">YouTube (Shorts &amp; Stream)</div><div class="text-lg font-bold font-mono text-rose-600 mt-1">31.8%</div><div class="text-[11px] text-slate-600 mt-0.5">CPI: $0.21 · IPM: 28.4</div></div>
+                        <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50"><div class="text-slate-500">AdMob / Display Network</div><div class="text-lg font-bold font-mono text-emerald-700 mt-1">16.5%</div><div class="text-[11px] text-slate-600 mt-0.5">CPI: $0.16 · Playable HTML5</div></div>
+                        <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50"><div class="text-slate-500">Google Search Network</div><div class="text-lg font-bold font-mono text-amber-700 mt-1">7.5%</div><div class="text-[11px] text-slate-600 mt-0.5">CPI: $0.27 · ROAS D7: 148%</div></div>
+                    </div>
+                </div>
+
+                <!-- ==================== VIEW 5: ĐỐI TƯỢNG & VỊ TRÍ (LOCATIONS) ==================== -->
+                <div id="gadsView_locations" class="hidden bg-white rounded-lg border border-slate-200 shadow-2xs overflow-hidden">
+                    <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+                        <span class="font-bold text-slate-900 text-sm">Hiệu suất theo Vị trí địa lý (Locations Breakdown)</span>
+                        <span class="text-[11px] text-emerald-700 font-semibold">Location Option: Presence Only</span>
+                    </div>
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead class="bg-[#f8f9fa] border-b border-slate-200 text-[11px] font-bold text-slate-600">
+                            <tr><th class="p-3">Quốc gia / Khu vực</th><th class="p-3">Phân nhóm</th><th class="p-3 text-right">Lượt cài đặt</th><th class="p-3 text-right">Chi phí</th><th class="p-3 text-right">CPI trung bình</th><th class="p-3 text-right">ROAS D7</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 font-mono">
+                            <tr class="hover:bg-slate-50"><td class="p-3 font-sans font-semibold text-slate-900">United States (Hoa Kỳ)</td><td class="p-3 font-sans text-slate-600">Tier 1</td><td class="p-3 text-right font-bold">18,450</td><td class="p-3 text-right">$4,250</td><td class="p-3 text-right">$0.230</td><td class="p-3 text-right text-emerald-700 font-bold">132.4%</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-3 font-sans font-semibold text-slate-900">Brazil</td><td class="p-3 font-sans text-slate-600">Tier 2</td><td class="p-3 text-right font-bold">22,500</td><td class="p-3 text-right">$1,800</td><td class="p-3 text-right text-emerald-700">$0.080</td><td class="p-3 text-right text-emerald-700 font-bold">114.8%</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-3 font-sans font-semibold text-slate-900">United Kingdom &amp; Canada</td><td class="p-3 font-sans text-slate-600">Tier 1</td><td class="p-3 text-right font-bold">3,175</td><td class="p-3 text-right">$2,700</td><td class="p-3 text-right">$0.850</td><td class="p-3 text-right text-emerald-700 font-bold">126.0%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- ==================== VIEW 6: ĐỀ XUẤT (RECOMMENDATIONS 96.4% -> 100%) ==================== -->
+                <div id="gadsView_recommendations" class="hidden bg-white rounded-lg border border-slate-200 shadow-2xs p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm">Điểm tối ưu hóa tài khoản (Optimization Score)</h3>
+                            <p class="text-[11px] text-slate-500">Áp dụng các đề xuất phù hợp với chiến lược UA của bạn để tối ưu hiệu suất Google AI.</p>
+                        </div>
+                        <span id="gadsOptScoreBig" class="text-xl font-bold font-mono text-[#1a73e8]">96,4%</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <div class="p-4 rounded-lg border border-slate-200 space-y-2.5">
+                            <div class="flex justify-between"><span class="font-bold text-slate-900">Bổ sung Video dọc 9:16 cho nhóm quảng cáo AG02</span><span class="font-mono font-bold text-[#1a73e8]">+2,1%</span></div>
+                            <p class="text-slate-600 leading-relaxed">Thêm ít nhất 2 video YouTube Shorts dọc giúp tăng lượng hiển thị trên YouTube Shorts và AdMob Interstitial.</p>
+                            <button onclick="gadsApplyRecommendation(this, 2.1)" class="px-3.5 py-1.5 rounded bg-[#1a73e8] hover:bg-blue-700 text-white font-semibold cursor-pointer">Áp dụng</button>
+                        </div>
+                        <div class="p-4 rounded-lg border border-slate-200 space-y-2.5">
+                            <div class="flex justify-between"><span class="font-bold text-slate-900">Kích hoạt theo dõi sự kiện AdMob ad_impression (tROAS)</span><span class="font-mono font-bold text-[#1a73e8]">+1,5%</span></div>
+                            <p class="text-slate-600 leading-relaxed">Đồng bộ giá trị quảng cáo in-app từ Firebase giúp mở khóa chiến lược đặt giá thầu AC 3.0 Target ROAS.</p>
+                            <button onclick="gadsApplyRecommendation(this, 1.5)" class="px-3.5 py-1.5 rounded bg-[#1a73e8] hover:bg-blue-700 text-white font-semibold cursor-pointer">Áp dụng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== VIEW 7: MỤC TIÊU & CHUYỂN ĐỔI (GOALS / CONVERSIONS) ==================== -->
+                <div id="gadsView_goals" class="hidden bg-white rounded-lg border border-slate-200 shadow-2xs overflow-hidden">
+                    <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+                        <div><span class="font-bold text-slate-900 text-sm">Tóm tắt chuyển đổi (Goals &amp; Conversion Actions)</span><span class="block text-[11px] text-slate-500">Các sự kiện ứng dụng đã nhập từ Google Play &amp; Firebase Analytics (GA4)</span></div>
+                        <button onclick="alert('Tất cả sự kiện Firebase GA4 & Google Play đã được đồng bộ theo thời gian thực!')" class="px-3 py-1.5 rounded bg-[#1a73e8] text-white font-semibold text-xs cursor-pointer">+ Hành động chuyển đổi mới</button>
+                    </div>
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead class="bg-[#f8f9fa] border-b border-slate-200 text-[11px] font-bold text-slate-600">
+                            <tr><th class="p-3">Hành động chuyển đổi</th><th class="p-3">Nguồn</th><th class="p-3">Mục tiêu tối ưu</th><th class="p-3">Trạng thái</th><th class="p-3 text-right">Lượt chuyển đổi (30d)</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr><td class="p-3 font-semibold text-slate-900 font-mono">first_open (Android Installs)</td><td class="p-3 text-slate-600">Google Play (Tự động)</td><td class="p-3">Chính (AC 1.0)</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Đang hoạt động</span></td><td class="p-3 text-right font-mono font-bold">44,125</td></tr>
+                            <tr><td class="p-3 font-semibold text-slate-900 font-mono">tutorial_complete</td><td class="p-3 text-slate-600">Firebase GA4</td><td class="p-3">Chính (AC 2.0)</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Đang hoạt động</span></td><td class="p-3 text-right font-mono font-bold">26,840</td></tr>
+                            <tr><td class="p-3 font-semibold text-slate-900 font-mono">ad_impression (AdMob Revenue)</td><td class="p-3 text-slate-600">Firebase + AdMob</td><td class="p-3">Giá trị (AC 3.0 tROAS)</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Đang hoạt động</span></td><td class="p-3 text-right font-mono font-bold">1,420,900</td></tr>
+                            <tr><td class="p-3 font-semibold text-slate-900 font-mono">in_app_purchase</td><td class="p-3 text-slate-600">Google Play Billing</td><td class="p-3">Giá trị (AC 3.0 tROAS)</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Đang hoạt động</span></td><td class="p-3 text-right font-mono font-bold">1,182</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- ==================== VIEW 8: CÔNG CỤ & LIÊN KẾT (TOOLS) ==================== -->
+                <div id="gadsView_tools" class="hidden bg-white rounded-lg border border-slate-200 shadow-2xs p-5 space-y-4">
+                    <h3 class="font-bold text-slate-900 text-sm border-b border-slate-200 pb-2.5">Công cụ &amp; Tài khoản đã liên kết (Data Manager)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="p-4 rounded-lg border border-slate-200 space-y-1.5"><div class="font-bold text-slate-900">Google Play Developer Console</div><div class="text-slate-500">Tự động ghi nhận lượt cài đặt &amp; xuất Custom Store Listings.</div><span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-[10px]">Đã liên kết ✓</span></div>
+                        <div class="p-4 rounded-lg border border-slate-200 space-y-1.5"><div class="font-bold text-slate-900">Google Analytics 4 / Firebase</div><div class="text-slate-500">Nhập sự kiện in-app, doanh thu quảng cáo và tệp đối tượng Remarketing.</div><span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-[10px]">Đã liên kết ✓</span></div>
+                        <div class="p-4 rounded-lg border border-slate-200 space-y-1.5"><div class="font-bold text-slate-900">Third-Party MMP (Adjust / AppsFlyer)</div><div class="text-slate-500">Liên kết Link ID S2S chống trùng lặp đa kênh &amp; SKAN iOS.</div><span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-[10px]">Đã liên kết ✓</span></div>
+                    </div>
+                </div>
+
+                <!-- ==================== VIEW 9: THANH TOÁN (BILLING) ==================== -->
+                <div id="gadsView_billing" class="hidden bg-white rounded-lg border border-slate-200 shadow-2xs p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                        <h3 class="font-bold text-slate-900 text-sm">Tóm tắt thanh toán (Google Ads Billing)</h3>
+                        <button onclick="alert('Mô phỏng thanh toán thành công $500.00 vào tài khoản Google Ads 842-194-0021!')" class="px-4 py-1.5 rounded bg-[#1a73e8] hover:bg-blue-700 text-white font-semibold text-xs cursor-pointer">Thực hiện thanh toán</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Số dư hiện tại</div><div class="text-xl font-bold font-mono text-slate-900 mt-1">$412.50</div><div class="text-[11px] text-slate-500 mt-1">Ngưỡng thanh toán tự động: $500.00</div></div>
+                        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Chi phí Tháng 11/2026</div><div class="text-xl font-bold font-mono text-slate-900 mt-1">$8,750.00</div><div class="text-[11px] text-emerald-700 mt-1">Đã thanh toán đầy đủ</div></div>
+                        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Hồ sơ thanh toán</div><div class="text-sm font-bold text-slate-900 mt-1.5">Mastercard Business •••• 8891</div><div class="text-[11px] text-slate-500 mt-1">Thanh toán tự động (Postpaid)</div></div>
+                    </div>
+                </div>
+
 
             </div>
         </div>
@@ -3082,11 +3346,11 @@
             </div>
             <!-- Top Horizontal Navigation -->
             <div class="hidden md:flex items-center gap-5 h-14 text-xs font-semibold">
-                <button onclick="ttToggleDataDrawer()" class="h-full flex items-center text-slate-600 hover:text-slate-950 border-b-2 border-transparent cursor-pointer">Trang tổng quan</button>
-                <button class="h-full flex items-center text-slate-950 font-bold border-b-2 border-slate-950 cursor-pointer">Chiến dịch</button>
-                <button class="h-full flex items-center text-slate-600 hover:text-slate-950 border-b-2 border-transparent cursor-pointer">Công cụ</button>
-                <button onclick="ttToggleDataDrawer()" class="h-full flex items-center text-slate-600 hover:text-slate-950 border-b-2 border-transparent cursor-pointer">Phân tích</button>
-                <button class="h-full flex items-center text-slate-600 hover:text-slate-950 border-b-2 border-transparent cursor-pointer">Tài sản</button>
+                <button id="ttTopNav_overview" onclick="ttSwitchTopSection('overview')" class="h-full flex items-center text-slate-600 hover:text-slate-950 border-b-2 border-transparent cursor-pointer">Trang tổng quan</button>
+                <button id="ttTopNav_campaigns" onclick="ttSwitchTopSection('campaigns')" class="h-full flex items-center text-slate-950 font-bold border-b-2 border-slate-950 cursor-pointer">Chiến dịch</button>
+                <button id="ttTopNav_tools" onclick="ttSwitchTopSection('tools')" class="h-full flex items-center text-slate-600 hover:text-slate-950 border-b-2 border-transparent cursor-pointer">Công cụ</button>
+                <button id="ttTopNav_analytics" onclick="ttSwitchTopSection('analytics')" class="h-full flex items-center text-slate-600 hover:text-slate-950 border-b-2 border-transparent cursor-pointer">Phân tích</button>
+                <button id="ttTopNav_assets" onclick="ttSwitchTopSection('assets')" class="h-full flex items-center text-slate-600 hover:text-slate-950 border-b-2 border-transparent cursor-pointer">Tài sản</button>
             </div>
         </div>
 
@@ -3167,6 +3431,7 @@
         <!-- Scrollable Content: Compact KPI Ribbon + Optional Data Drawer + Data Table -->
         <div class="flex-1 overflow-y-auto p-4 space-y-3.5 custom-scrollbar">
 
+<div id="ttCampaignsMainSection" class="space-y-3.5">
             <!-- Compact TikTok KPI Summary Ribbon -->
             <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
                 <div class="bg-white rounded-lg border border-slate-200 p-3 shadow-2xs">
@@ -3256,6 +3521,72 @@
                     </table>
                 </div>
             </div>
+            </div>
+
+            <!-- ================= TIKTOK SUB-VIEW: TRANG TỔNG QUAN ================= -->
+            <div id="ttTopView_overview" class="hidden space-y-4">
+                <div class="bg-white rounded-lg border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div><h3 class="font-bold text-slate-900 text-sm">Trang tổng quan tài khoản TikTok Ads</h3><p class="text-[11px] text-slate-500">UA Studio Global · Dữ liệu 7 ngày gần nhất</p></div>
+                        <button onclick="ttSwitchTopSection('campaigns')" class="px-3.5 py-1.5 rounded-md bg-[#fe2c55] text-white font-semibold text-xs cursor-pointer">Quản lý chiến dịch</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Phân bổ theo Vị trí</div><div class="mt-2 space-y-1.5 font-medium"><div class="flex justify-between"><span>TikTok For You Feed</span><b class="font-mono">78.4%</b></div><div class="flex justify-between"><span>Pangle Network</span><b class="font-mono">21.6%</b></div></div></div>
+                        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Tỷ trọng định dạng</div><div class="mt-2 space-y-1.5 font-medium"><div class="flex justify-between"><span>Spark Ads (Creator Identity)</span><b class="font-mono text-[#00b5ad]">86.0%</b></div><div class="flex justify-between"><span>Custom Video Ads</span><b class="font-mono">14.0%</b></div></div></div>
+                        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Trạng thái duyệt chính sách</div><div class="mt-2 space-y-1.5 font-medium"><div class="flex justify-between"><span>Quảng cáo đã duyệt</span><b class="font-mono text-emerald-700">4 / 4</b></div><div class="flex justify-between"><span>Cảnh báo vi phạm</span><b class="font-mono">0</b></div></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TIKTOK SUB-VIEW: CÔNG CỤ (EVENTS & SKAN 4.0) ================= -->
+            <div id="ttTopView_tools" class="hidden space-y-4">
+                <div class="bg-white rounded-lg border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div><h3 class="font-bold text-slate-900 text-sm">Trình quản lý sự kiện ứng dụng (Events Manager &amp; SKAN 4.0)</h3><p class="text-[11px] text-slate-500">Liên kết đối tác đo lường MMP (Adjust / AppsFlyer) và cấu hình SKAdNetwork iOS</p></div>
+                        <button onclick="ttSwitchTopSection('campaigns')" class="px-3 py-1.5 rounded-md border border-slate-300 text-slate-700 font-semibold text-xs cursor-pointer">Về Chiến dịch</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="p-4 rounded-lg border border-slate-200 space-y-2"><div class="font-bold text-slate-900">Android · SoundWave Pro (Google Play)</div><div class="font-mono text-[11px] text-slate-500">com.cleaner.master.boost · Adjust S2S Postback</div><div class="flex gap-2 pt-1"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Install ✓</span><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">CompleteTutorial ✓</span><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">AdRevenue ✓</span></div></div>
+                        <div class="p-4 rounded-lg border border-slate-200 space-y-2"><div class="font-bold text-slate-900">iOS · SoundWave Pro (SKAN 4.0)</div><div class="font-mono text-[11px] text-slate-500">App Store ID: 647812093 · Đang dùng 2/11 Slot SKAN</div><div class="flex gap-2 pt-1"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-semibold">SKAN 4.0 Ready ✓</span><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-semibold">3 Postback Windows</span></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TIKTOK SUB-VIEW: PHÂN TÍCH (CREATIVE ANALYTICS) ================= -->
+            <div id="ttTopView_analytics" class="hidden space-y-4">
+                <div class="bg-white rounded-lg border border-slate-200 overflow-hidden">
+                    <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+                        <div><h3 class="font-bold text-slate-900 text-sm">Phân tích sáng tạo Video (Creative Retention &amp; IPM Report)</h3><p class="text-[11px] text-slate-500">So sánh tỷ lệ giữ chân 2s / 6s và chi phí CPI trên từng Video UGC</p></div>
+                        <button onclick="ttSwitchTopSection('campaigns')" class="px-3 py-1.5 rounded-md border border-slate-300 text-slate-700 font-semibold text-xs cursor-pointer">Về Chiến dịch</button>
+                    </div>
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600">
+                            <tr><th class="p-3">Video Creative</th><th class="p-3 text-right">Hook 2s Rate</th><th class="p-3 text-right">Hold 6s Rate</th><th class="p-3 text-right">CTR</th><th class="p-3 text-right">CVR</th><th class="p-3 text-right">CPI</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 font-mono">
+                            <tr><td class="p-3 font-sans font-semibold text-slate-900">AD01_Spark_165Hz_WaterEject_Hook3s</td><td class="p-3 text-right text-[#00b5ad] font-bold">76.4%</td><td class="p-3 text-right font-bold">41.5%</td><td class="p-3 text-right">6.8%</td><td class="p-3 text-right text-emerald-700 font-bold">5.8%</td><td class="p-3 text-right text-emerald-700 font-bold">$0.21</td></tr>
+                            <tr><td class="p-3 font-sans font-semibold text-slate-900">AD02_UGC_POV_DropInPool_DisplayCard</td><td class="p-3 text-right text-[#00b5ad] font-bold">65.0%</td><td class="p-3 text-right">31.2%</td><td class="p-3 text-right">5.4%</td><td class="p-3 text-right">4.3%</td><td class="p-3 text-right">$0.24</td></tr>
+                            <tr><td class="p-3 font-sans font-semibold text-slate-900">AD04_NonSpark_StaticDemo_Test</td><td class="p-3 text-right text-rose-600">38.2%</td><td class="p-3 text-right text-rose-600">14.0%</td><td class="p-3 text-right">2.1%</td><td class="p-3 text-right">2.1%</td><td class="p-3 text-right text-rose-600 font-bold">$0.40</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ================= TIKTOK SUB-VIEW: TÀI SẢN (SPARK ADS & LIBRARY) ================= -->
+            <div id="ttTopView_assets" class="hidden space-y-4">
+                <div class="bg-white rounded-lg border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div><h3 class="font-bold text-slate-900 text-sm">Thư viện tài sản &amp; Mã ủy quyền Spark Ads</h3><p class="text-[11px] text-slate-500">Quản lý video 9:16 và mã ủy quyền bài đăng từ Creator TikTok</p></div>
+                        <button onclick="ttOpenCreateModal()" class="px-3.5 py-1.5 rounded-md bg-[#fe2c55] text-white font-semibold text-xs cursor-pointer">+ Dùng trong chiến dịch mới</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3.5 rounded-lg border border-slate-200 space-y-1.5"><div class="font-bold text-slate-900">165Hz Water Eject Hook (9:16)</div><div class="font-mono text-[10px] text-slate-500">Creator: @cleaner.soundwave.official</div><div class="font-mono text-[10px] text-[#00b5ad]">Auth: #tiktok_spark_auth_789123</div></div>
+                        <div class="p-3.5 rounded-lg border border-slate-200 space-y-1.5"><div class="font-bold text-slate-900">POV Dropped In Pool (9:16)</div><div class="font-mono text-[10px] text-slate-500">Creator: @tech.lifehacks.us</div><div class="font-mono text-[10px] text-[#00b5ad]">Auth: #tiktok_spark_auth_554901</div></div>
+                        <div class="p-3.5 rounded-lg border border-slate-200 space-y-1.5"><div class="font-bold text-slate-900">Display Card Add-on Template</div><div class="text-[11px] text-slate-500">SoundWave Pro · 4.8★ · 28MB · Pop-up 2s</div><span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Đã kích hoạt</span></div>
+                    </div>
+                </div>
+            </div>
+
 
         </div>
     </div>
@@ -19574,6 +19905,155 @@ function renderTTCampaigns() {
     setTxt('ttKpiSpend', '$' + sumSpend.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
     setTxt('ttKpiInstalls', sumInstalls.toLocaleString('en-US'));
     setTxt('ttKpiCpi', '$' + avgCpi.toFixed(3));
+}
+
+
+
+/* =========================================================================================
+   ALL-TABS INTERACTIVE NAVIGATION FOR META, GOOGLE ADS & TIKTOK ADS MANAGER
+   ========================================================================================= */
+
+// --- 1. META LEFT RAIL NAVIGATION ---
+function metaSwitchSidebarSection(section) {
+    const mainWrap = document.getElementById('metaMainCampaignsWorkspace');
+    const subViews = ['overview', 'notifications', 'reporting', 'audiences', 'billing', 'settings'];
+
+    if (mainWrap) mainWrap.classList.toggle('hidden', section !== 'campaigns');
+    subViews.forEach(s => {
+        const el = document.getElementById(`metaSubView_${s}`);
+        if (el) el.classList.toggle('hidden', s !== section);
+    });
+
+    // Update left rail active blue indicator
+    const railMap = ['notifications', 'overview', 'campaigns', 'reporting', 'audiences', 'billing', 'settings'];
+    railMap.forEach(r => {
+        const btn = document.getElementById(`metaRailBtn_${r}`);
+        if (!btn) return;
+        const bar = btn.querySelector('.meta-rail-bar');
+        if (r === section) {
+            btn.className = "relative p-2 rounded-lg bg-[#e7f3ff] text-[#1877f2] cursor-pointer transition";
+            if (bar) bar.classList.remove('hidden');
+        } else {
+            btn.className = "relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer transition";
+            if (bar) bar.classList.add('hidden');
+        }
+    });
+
+    const titleMap = {
+        campaigns: 'Chiến dịch',
+        overview: 'Tổng quan tài khoản',
+        notifications: 'Thông báo',
+        reporting: 'Báo cáo quảng cáo',
+        audiences: 'Đối tượng',
+        billing: 'Lập hóa đơn & thanh toán',
+        settings: 'Cài đặt tài khoản'
+    };
+    const topTitle = document.getElementById('metaTopBarSectionTitle');
+    if (topTitle) topTitle.innerText = titleMap[section] || 'Chiến dịch';
+}
+
+function metaToggleAllToolsMenu() {
+    const menu = document.getElementById('metaAllToolsPopover');
+    if (menu) menu.classList.toggle('hidden');
+}
+
+function metaCreateSampleAudience() {
+    const tbody = document.getElementById('metaAudiencesBody');
+    if (!tbody) return;
+    const tr = document.createElement('tr');
+    tr.className = 'hover:bg-slate-50 bg-blue-50/40';
+    tr.innerHTML = `<td class="p-3 font-semibold text-slate-900">LAL 1% (US/UK) — Tutorial Complete D1</td><td class="p-3 text-slate-600">Đối tượng tương tự (Lookalike)</td><td class="p-3 font-mono text-[11px]">Adjust Postback</td><td class="p-3 text-right font-mono">3,120,000</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-semibold">Đang tạo</span></td>`;
+    tbody.prepend(tr);
+}
+
+function metaPayBalanceSim() {
+    const bal = document.getElementById('metaBillingBalance');
+    const btn = document.getElementById('metaBtnPayNow');
+    if (bal) bal.innerText = '0 ₫';
+    if (btn) { btn.innerText = 'Đã thanh toán'; btn.disabled = true; btn.className = 'px-4 py-1.5 rounded-md bg-emerald-100 text-emerald-800 font-semibold text-xs'; }
+}
+
+// --- 2. GOOGLE ADS DUAL-TIER SIDEBAR NAVIGATION (ALL 9 VIEWS) ---
+var gadsCurrentOptScore = 96.4;
+
+function gadsSwitchConsoleView(view) {
+    const allViews = ['campaigns', 'adgroups', 'assets', 'insights', 'locations', 'recommendations', 'goals', 'tools', 'billing'];
+    allViews.forEach(v => {
+        const box = document.getElementById(`gadsView_${v}`);
+        if (box) box.classList.toggle('hidden', v !== view);
+        const nav = document.getElementById(`gadsNav_${v}`);
+        if (nav) {
+            nav.className = v === view
+                ? "w-full px-3 py-2 rounded-r-full bg-[#e8f0fe] text-[#1a73e8] font-bold text-left flex items-center justify-between cursor-pointer"
+                : "w-full px-3 py-2 rounded-r-full hover:bg-slate-100 text-slate-700 font-medium text-left flex items-center justify-between cursor-pointer";
+        }
+    });
+
+    // Update far-left icon rail highlight
+    const railGroup = (view === 'campaigns' || view === 'adgroups' || view === 'insights' || view === 'locations' || view === 'recommendations') ? 'campaigns' : view;
+    ['campaigns', 'assets', 'goals', 'tools', 'billing'].forEach(r => {
+        const rb = document.getElementById(`gadsRail_${r}`);
+        if (!rb) return;
+        rb.className = r === railGroup
+            ? "w-12 py-1.5 rounded-lg bg-[#d3e3fd] text-[#041e49] flex flex-col items-center gap-0.5 cursor-pointer"
+            : "w-12 py-1.5 rounded-lg hover:bg-slate-200/70 text-slate-600 flex flex-col items-center gap-0.5 cursor-pointer";
+    });
+
+    // Show/hide KPI scorecard chart only on performance views
+    const kpiCard = document.getElementById('gadsKpiChartCard');
+    if (kpiCard) {
+        const showChart = ['campaigns', 'adgroups', 'assets', 'insights', 'locations'].includes(view);
+        kpiCard.classList.toggle('hidden', !showChart);
+    }
+
+    const titleMap = {
+        campaigns: 'Chiến dịch',
+        adgroups: 'Nhóm quảng cáo',
+        assets: 'Tài sản quảng cáo (Assets)',
+        insights: 'Thông tin chi tiết (Insights)',
+        locations: 'Đối tượng & Vị trí địa lý',
+        recommendations: 'Đề xuất tối ưu hóa',
+        goals: 'Mục tiêu & Chuyển đổi (Goals)',
+        tools: 'Công cụ & Liên kết tài khoản',
+        billing: 'Thanh toán (Billing)'
+    };
+    const title = document.getElementById('gadsConsoleTitle');
+    if (title) title.innerText = titleMap[view] || 'Chiến dịch';
+    if (view === 'assets' && typeof renderGAdsAssetGrid === 'function') renderGAdsAssetGrid();
+}
+
+function gadsApplyRecommendation(btn, delta) {
+    gadsCurrentOptScore = Math.min(100, +(gadsCurrentOptScore + delta).toFixed(1));
+    const scoreStr = gadsCurrentOptScore.toFixed(1).replace('.', ',') + '%';
+    const big = document.getElementById('gadsOptScoreBig');
+    const navScore = document.getElementById('gadsNavRecScore');
+    if (big) big.innerText = scoreStr;
+    if (navScore) navScore.innerText = `Đề xuất (${scoreStr})`;
+    if (btn) {
+        btn.innerText = 'Đã áp dụng ✓';
+        btn.disabled = true;
+        btn.className = 'px-3.5 py-1.5 rounded bg-emerald-100 text-emerald-800 font-semibold';
+    }
+}
+
+// --- 3. TIKTOK ADS MANAGER TOP-NAV NAVIGATION (ALL 5 SECTIONS) ---
+function ttSwitchTopSection(section) {
+    const campWrap = document.getElementById('ttCampaignsMainSection');
+    const subSections = ['overview', 'tools', 'analytics', 'assets'];
+
+    if (campWrap) campWrap.classList.toggle('hidden', section !== 'campaigns');
+    subSections.forEach(s => {
+        const el = document.getElementById(`ttTopView_${s}`);
+        if (el) el.classList.toggle('hidden', s !== section);
+    });
+
+    ['overview', 'campaigns', 'tools', 'analytics', 'assets'].forEach(k => {
+        const btn = document.getElementById(`ttTopNav_${k}`);
+        if (!btn) return;
+        btn.className = k === section
+            ? "h-full flex items-center text-slate-950 font-bold border-b-2 border-slate-950 cursor-pointer"
+            : "h-full flex items-center text-slate-600 hover:text-slate-950 border-b-2 border-transparent cursor-pointer";
+    });
 }
 
 </script>
