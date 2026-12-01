@@ -11949,19 +11949,19 @@ function renderAcademySyllabusTree() {
 
         const examCardHtml = exam ? `
             <div class="pt-2 border-t border-slate-200">
-                <button onclick="selectAcademyLesson('${m.examId}')" class="w-full text-left p-3 rounded-xl ${isExamCurrent ? 'bg-slate-900 text-white font-semibold shadow-sm border-2 border-slate-900' : isExamDone ? 'bg-emerald-50/60 text-emerald-950 border border-emerald-200' : 'bg-slate-50 hover:bg-slate-100 text-slate-900 border border-slate-200'} transition cursor-pointer space-y-1.5 shadow-2xs group">
+                <button onclick="selectAcademyLesson('${m.examId}')" class="w-full text-left p-3 rounded-xl ${isExamCurrent ? 'bg-indigo-50/90 text-slate-900 border-2 border-indigo-600 shadow-xs ring-1 ring-indigo-500/20' : isExamDone ? 'bg-emerald-50/60 text-emerald-950 border border-emerald-200' : 'bg-white hover:bg-slate-50 text-slate-900 border border-slate-200'} transition cursor-pointer space-y-1.5 shadow-2xs group">
                     <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded ${isExamDone ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-indigo-100 text-indigo-800 font-semibold'} flex items-center gap-1">
-                            <span>${isExamDone ? '✓ ĐÃ ĐẠT CHUẨN' : 'BÀI KIỂM TRA CUỐI CHƯƠNG'}</span>
+                        <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded ${isExamDone ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-indigo-50 text-indigo-700 border border-indigo-200'} flex items-center gap-1">
+                            <span>${isExamDone ? '✓ Đạt chuẩn' : 'Bài kiểm tra cuối chương (10 câu)'}</span>
                         </span>
-                        <span class="text-[10px] font-mono font-bold text-amber-800">+${exam.xp} XP</span>
+                        <span class="text-[10px] font-mono font-semibold text-slate-500">+${exam.xp} XP</span>
                     </div>
-                    <div class="text-xs font-extrabold leading-snug group-hover:text-amber-950">
+                    <div class="text-xs font-bold leading-snug text-slate-900 group-hover:text-indigo-700 transition-colors">
                         ${exam.title}
                     </div>
-                    <div class="text-[11px] text-slate-600 flex items-center justify-between pt-0.5">
+                    <div class="text-[11px] text-slate-500 flex items-center justify-between pt-0.5">
                         <span>${exam.levelBadge}</span>
-                        <span class="font-bold text-indigo-700 group-hover:underline">Làm bài →</span>
+                        <span class="font-semibold text-indigo-600 group-hover:underline">Làm bài →</span>
                     </div>
                 </button>
             </div>
@@ -11971,7 +11971,7 @@ function renderAcademySyllabusTree() {
             <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/90 space-y-3">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2 font-bold text-slate-900 text-xs">
-                        <span class="text-base">${m.icon}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-700 font-mono text-[10px] font-bold">${m.icon}</span>
                         <span>${m.title}</span>
                     </div>
                     <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded ${moduleDone ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-200 text-slate-700'}">
@@ -16599,6 +16599,20 @@ var lessonQuizSession = {};
         });
     }
 })();
+
+var lessonQuizSessions = {};
+
+function getLessonQuizState(lessonId) {
+    if (!lessonQuizSessions[lessonId]) {
+        lessonQuizSessions[lessonId] = {
+            currentIndex: 0,
+            answers: {},
+            isCompleted: false,
+            showSummary: false
+        };
+    }
+    return lessonQuizSessions[lessonId];
+}
 
 function stripQuizEmoji(str) {
     if (!str) return '';
