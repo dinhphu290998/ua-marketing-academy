@@ -21,98 +21,123 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen antialiased flex flex-col font-sans">
     <!-- Top Modern Enterprise Unified Navigation Bar -->
-    <header class="border-b border-slate-200/90 bg-white sticky top-0 z-50 shadow-xs">
-        <div class="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <!-- Left: Brand Logo & Title -->
-            <div class="flex items-center gap-3 flex-shrink-0">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-600 flex items-center justify-center shadow-sm text-white font-black text-sm">
-                    UA
-                </div>
-                <div>
+    <header class="sticky top-0 z-50 shadow-md">
+        <!-- Row 1: Compact Brand & Learner Stats Bar -->
+        <div class="bg-white border-b border-slate-200/90">
+            <div class="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
+                <!-- Left: Brand Logo & Title -->
+                <div class="flex items-center gap-2.5 flex-shrink-0">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-blue-600 flex items-center justify-center shadow-sm text-white font-black text-xs">
+                        UA
+                    </div>
                     <div class="flex items-center gap-2">
-                        <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900">
+                        <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900">
                             UA GROWTH ACADEMY
                         </h1>
-                        <span class="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                        <span class="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
                             ENTERPRISE
                         </span>
+                        <span class="hidden xl:inline-block text-[11px] text-slate-400 border-l border-slate-200 pl-2">
+                            Đào Tạo Chuyên Viên User Acquisition &amp; Giả Lập Ads Manager 1:1
+                        </span>
                     </div>
-                    <p class="text-[11px] text-slate-500 hidden 2xl:block">Chương Trình Đào Tạo Chuyên Viên User Acquisition & ASO Chuẩn Doanh Nghiệp</p>
+                </div>
+
+                <!-- Right: Compact Enterprise Learner Credentials & Stats -->
+                <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
+                    <!-- Current Level Pill -->
+                    <div id="topNavbarLevelWrapper" class="flex items-center">
+                        <span id="topNavbarLevelText" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            <span>🌱 Fresher (L1)</span>
+                        </span>
+                        <span id="academyLevelBadge" class="hidden"></span>
+                    </div>
+
+                    <!-- Micro Progress Tracker -->
+                    <div class="hidden xl:flex flex-col gap-0.5 w-24 text-[10px] font-mono">
+                        <div class="flex justify-between text-slate-600 font-medium">
+                            <span id="academyProgressText">0 / 19 Bài</span>
+                            <span id="academyProgressPct" class="font-bold text-indigo-600">0%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                            <div id="academyProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- XP Badge -->
+                    <div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200" title="Điểm kinh nghiệm tích lũy">
+                        <span class="text-xs">💎</span>
+                        <span id="topNavbarXpText" class="text-xs font-bold text-amber-800 font-mono">0 XP</span>
+                        <span id="academyXpText" class="hidden">XP: 0 / 2,500</span>
+                    </div>
+
+                    <!-- Certificate Button -->
+                    <button onclick="openCertificateModal()" id="btnViewCertificate" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-xs flex items-center gap-1.5 transition cursor-pointer">
+                        <span>📜</span>
+                        <span class="hidden sm:inline">Chứng Chỉ</span>
+                    </button>
+
+                    <!-- Reset Button -->
+                    <button onclick="resetAcademyProgress()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer" title="Đặt lại tiến độ học tập">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </button>
                 </div>
             </div>
+        </div>
 
-                        <!-- Center: TOP PLATFORM TABS (TẤT CẢ TOOL GIẢ LẬP ĐẶT TRÊN NÀY) -->
-            <div class="flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 overflow-x-auto custom-scrollbar shrink-0 gap-1 max-w-full">
-                <button id="tabBtn-ua-academy" onclick="switchTab('ua-academy')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
-                    <span>🎓</span>
-                    <span>Khóa Học UA</span>
-                </button>
-                <button id="tabBtn-meta-sim" onclick="switchTab('meta-sim')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:text-blue-700 hover:bg-white/80 flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
-                    <span>📘</span>
-                    <span>Meta Ads Manager</span>
-                </button>
-                <button id="tabBtn-gads-sim" onclick="switchTab('gads-sim')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:text-blue-700 hover:bg-white/80 flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
-                    <span>🎯</span>
-                    <span>Google Ads Console</span>
-                </button>
-                <button id="tabBtn-tiktok-sim" onclick="switchTab('tiktok-sim')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:text-rose-600 hover:bg-white/80 flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
-                    <span>🎵</span>
-                    <span>TikTok Ads Manager</span>
-                </button>
-                <button id="tabBtn-mmp-sim" onclick="switchTab('mmp-sim')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:text-emerald-700 hover:bg-white/80 flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
-                    <span>📱</span>
-                    <span>MMP Adjust / AppsFlyer</span>
-                </button>
-                <button id="tabBtn-aso" onclick="switchTab('aso')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition text-slate-600 hover:text-slate-900 hover:bg-white/80 flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
-                    <span>🔍</span>
-                    <span>ASO Từ Khóa</span>
-                </button>
-            </div>
+        <!-- Row 2: HIGH-CONTRAST PROMINENT PLATFORM NAVIGATION & SIMULATOR DOCK -->
+        <div class="bg-gradient-to-r from-[#0f172a] via-[#131d38] to-[#1e1b4b] border-b-2 border-indigo-500/50">
+            <div class="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 overflow-x-auto custom-scrollbar">
+                <!-- Prominent Brand-Coded Navigation Tabs -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="tabBtn-ua-academy" onclick="switchTab('ua-academy')" class="px-4 py-2 rounded-xl text-xs sm:text-[13px] font-extrabold transition-all duration-150 bg-gradient-to-r from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-500/35 ring-2 ring-indigo-300/80 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0">
+                        <span class="text-sm">🎓</span>
+                        <span>Khóa Học UA</span>
+                    </button>
 
-            <!-- Right: Compact Enterprise Learner Credentials & Stats -->
-            <div class="flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
-                
+                    <div class="h-6 w-px bg-slate-600/70 mx-1 hidden sm:block"></div>
 
-                <!-- Current Level Pill -->
-                <div id="topNavbarLevelWrapper" class="flex items-center">
-                    <span id="topNavbarLevelText" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                        <span>🌱 Fresher (L1)</span>
+                    <span class="hidden 2xl:inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mr-1 whitespace-nowrap">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Tool Giả Lập 1:1:</span>
                     </span>
-                    <!-- Hidden element to satisfy academyLevelBadge reference if any -->
-                    <span id="academyLevelBadge" class="hidden"></span>
+
+                    <button id="tabBtn-meta-sim" onclick="switchTab('meta-sim')" class="px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-150 bg-blue-500/20 hover:bg-[#1877f2] text-blue-100 hover:text-white border border-blue-400/50 hover:border-blue-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-xs">
+                        <span class="text-sm">📘</span>
+                        <span>Meta Ads Manager</span>
+                        <span class="px-1.5 py-0.5 rounded bg-blue-400/30 text-[9px] font-black tracking-wide text-white uppercase">FB 1:1</span>
+                    </button>
+
+                    <button id="tabBtn-gads-sim" onclick="switchTab('gads-sim')" class="px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-150 bg-sky-500/20 hover:bg-[#1a73e8] text-sky-100 hover:text-white border border-sky-400/50 hover:border-sky-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-xs">
+                        <span class="text-sm">🎯</span>
+                        <span>Google Ads Console</span>
+                        <span class="px-1.5 py-0.5 rounded bg-sky-400/30 text-[9px] font-black tracking-wide text-white uppercase">ACi</span>
+                    </button>
+
+                    <button id="tabBtn-tiktok-sim" onclick="switchTab('tiktok-sim')" class="px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-150 bg-rose-500/20 hover:bg-[#fe2c55] text-rose-100 hover:text-white border border-rose-400/50 hover:border-rose-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-xs">
+                        <span class="text-sm">🎵</span>
+                        <span>TikTok Ads Manager</span>
+                        <span class="px-1.5 py-0.5 rounded bg-rose-400/30 text-[9px] font-black tracking-wide text-white uppercase">Spark</span>
+                    </button>
+
+                    <button id="tabBtn-mmp-sim" onclick="switchTab('mmp-sim')" class="px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-150 bg-emerald-500/20 hover:bg-emerald-600 text-emerald-100 hover:text-white border border-emerald-400/50 hover:border-emerald-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-xs">
+                        <span class="text-sm">📱</span>
+                        <span>MMP Adjust / AppsFlyer</span>
+                        <span class="px-1.5 py-0.5 rounded bg-emerald-400/30 text-[9px] font-black tracking-wide text-white uppercase">Data</span>
+                    </button>
+
+                    <button id="tabBtn-aso" onclick="switchTab('aso')" class="px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-150 bg-amber-500/20 hover:bg-amber-500 text-amber-100 hover:text-slate-950 border border-amber-400/50 hover:border-amber-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-xs">
+                        <span class="text-sm">🔍</span>
+                        <span>ASO Từ Khóa</span>
+                    </button>
                 </div>
 
-                <!-- Micro Progress Tracker -->
-                <div class="hidden xl:flex flex-col gap-1 w-24 text-[11px] font-mono">
-                    <div class="flex justify-between text-slate-600 font-medium">
-                        <span id="academyProgressText">0 / 19 Bài</span>
-                        <span id="academyProgressPct" class="font-bold text-indigo-600">0%</span>
-                    </div>
-                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
-                        <div id="academyProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-                    </div>
+                <!-- Right status hint -->
+                <div class="hidden xl:flex items-center gap-1.5 text-[11px] font-semibold text-indigo-200/90 flex-shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Chọn nền tảng để mở trình quản lý 1:1</span>
                 </div>
-
-                <!-- XP Badge -->
-                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200" title="Điểm kinh nghiệm tích lũy">
-                    <span class="text-xs">💎</span>
-                    <span id="topNavbarXpText" class="text-xs font-bold text-amber-800 font-mono">0 XP</span>
-                    <span id="academyXpText" class="hidden">XP: 0 / 2,500</span>
-                </div>
-
-                <!-- Certificate Button -->
-                <button onclick="openCertificateModal()" id="btnViewCertificate" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-xs flex items-center gap-1.5 transition cursor-pointer">
-                    <span>📜</span>
-                    <span class="hidden sm:inline">Chứng Chỉ</span>
-                </button>
-
-                <!-- Reset Button -->
-                <button onclick="resetAcademyProgress()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer" title="Đặt lại tiến độ học tập">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                </button>
-
-                
             </div>
         </div>
     </header>
@@ -4872,11 +4897,34 @@ var lessonQuizSession = (typeof lessonQuizSession !== 'undefined') ? lessonQuizS
                     }
                 }
                 if (btn) {
-                    if (t === tabId) {
-                        btn.className = "px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0";
-                    } else {
-                        btn.className = "px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:text-slate-900 hover:bg-white/80 flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0";
-                    }
+                    const tabStyles = {
+                        'ua-academy': {
+                            active: "px-4 py-2 rounded-xl text-xs sm:text-[13px] font-extrabold transition-all duration-150 bg-gradient-to-r from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-500/35 ring-2 ring-indigo-300/80 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0",
+                            inactive: "px-4 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-150 bg-white/10 hover:bg-indigo-600/80 text-slate-100 hover:text-white border border-white/20 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-xs"
+                        },
+                        'meta-sim': {
+                            active: "px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-extrabold transition-all duration-150 bg-[#1877f2] text-white shadow-lg shadow-blue-500/45 ring-2 ring-blue-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0",
+                            inactive: "px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-150 bg-blue-500/20 hover:bg-[#1877f2] text-blue-100 hover:text-white border border-blue-400/50 hover:border-blue-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-xs"
+                        },
+                        'gads-sim': {
+                            active: "px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-extrabold transition-all duration-150 bg-gradient-to-r from-[#1a73e8] to-cyan-500 text-white shadow-lg shadow-sky-500/45 ring-2 ring-cyan-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0",
+                            inactive: "px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-150 bg-sky-500/20 hover:bg-[#1a73e8] text-sky-100 hover:text-white border border-sky-400/50 hover:border-sky-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-xs"
+                        },
+                        'tiktok-sim': {
+                            active: "px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-extrabold transition-all duration-150 bg-gradient-to-r from-[#fe2c55] to-pink-600 text-white shadow-lg shadow-rose-500/45 ring-2 ring-rose-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0",
+                            inactive: "px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-150 bg-rose-500/20 hover:bg-[#fe2c55] text-rose-100 hover:text-white border border-rose-400/50 hover:border-rose-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-xs"
+                        },
+                        'mmp-sim': {
+                            active: "px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-extrabold transition-all duration-150 bg-emerald-600 text-white shadow-lg shadow-emerald-500/45 ring-2 ring-emerald-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0",
+                            inactive: "px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-150 bg-emerald-500/20 hover:bg-emerald-600 text-emerald-100 hover:text-white border border-emerald-400/50 hover:border-emerald-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-xs"
+                        },
+                        'aso': {
+                            active: "px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-extrabold transition-all duration-150 bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/45 ring-2 ring-amber-200 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0",
+                            inactive: "px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-150 bg-amber-500/20 hover:bg-amber-500 text-amber-100 hover:text-slate-950 border border-amber-400/50 hover:border-amber-300 flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-xs"
+                        }
+                    };
+                    const st = tabStyles[t] || tabStyles['ua-academy'];
+                    btn.className = (t === tabId) ? st.active : st.inactive;
                 }
             });
 
