@@ -22,23 +22,236 @@
         code, pre, .font-mono {
             font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         }
-        /* Editorial Documentation Prose Styling */
+        /* Editorial Documentation Prose & Airy Layout System */
         #academyLessonContent {
-            font-size: 14.5px;
-            line-height: 1.72;
-            color: #1e293b;
+            font-size: 15px;
+            line-height: 1.82;
+            color: #334155;
         }
-        #academyLessonContent h3, #academyLessonContent h4 {
+        #academyLessonContent > .space-y-6,
+        #academyLessonContent > .space-y-5 {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25rem;
+        }
+        #academyLessonContent > .space-y-6 > *,
+        #academyLessonContent > .space-y-5 > * {
+            margin-top: 0 !important;
+        }
+        /* Inner lesson contentHtml root wrapper */
+        #academyLessonContent .ua-lesson-body > div {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25rem;
+        }
+        #academyLessonContent .ua-lesson-body > div > * {
+            margin-top: 0 !important;
+        }
+        /* Major section cards: generous breathing room, calm surface */
+        #academyLessonContent .ua-lesson-body > div > div.rounded-2xl,
+        #academyLessonContent .ua-lesson-body > div > div.rounded-xl {
+            padding: 1.75rem 2rem !important;
+            border-color: #e2e8f0 !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+        @media (max-width: 640px) {
+            #academyLessonContent .ua-lesson-body > div > div.rounded-2xl,
+            #academyLessonContent .ua-lesson-body > div > div.rounded-xl {
+                padding: 1.25rem 1.25rem !important;
+            }
+        }
+        /* Vertical rhythm inside major section cards */
+        #academyLessonContent .ua-lesson-body > div > div.space-y-3\.5 > * + *,
+        #academyLessonContent .ua-lesson-body > div > div.space-y-4 > * + *,
+        #academyLessonContent .ua-lesson-body > div > div.space-y-3 > * + * {
+            margin-top: 1.25rem !important;
+        }
+        /* Section header bar inside cards */
+        #academyLessonContent .ua-lesson-body h4 {
             font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            letter-spacing: -0.015em;
+            font-size: 15.5px !important;
+            line-height: 1.45 !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.015em !important;
+            color: #0f172a;
+        }
+        #academyLessonContent .ua-lesson-body .border-b.pb-2 {
+            padding-bottom: 0.9rem !important;
+            margin-bottom: 0.25rem;
+            border-color: #f1f5f9 !important;
+            gap: 0.75rem !important;
+        }
+        /* Comfortable reading measure & airy line-height for paragraphs */
+        #academyLessonContent p {
+            font-size: 15px !important;
+            line-height: 1.85 !important;
+            color: #334155;
+            max-width: 72ch;
+        }
+        #academyLessonContent p + p {
+            margin-top: 1rem !important;
+        }
+        #academyLessonContent b,
+        #academyLessonContent strong {
+            color: #0f172a;
+            font-weight: 600;
+        }
+        /* Preserve high-contrast light text inside dark cards */
+        #academyLessonContent .bg-slate-900 p,
+        #academyLessonContent .bg-slate-900 li,
+        #academyLessonContent .bg-slate-900 div,
+        #academyLessonContent .text-white p {
+            color: #e2e8f0;
+        }
+        #academyLessonContent .bg-slate-900 b,
+        #academyLessonContent .bg-slate-900 strong,
+        #academyLessonContent .bg-slate-900 h3,
+        #academyLessonContent .bg-slate-900 h4 {
+            color: #ffffff;
+        }
+        /* Lists */
+        #academyLessonContent ul,
+        #academyLessonContent ol {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            line-height: 1.8;
+        }
+        #academyLessonContent li {
+            font-size: 14.5px;
+            line-height: 1.8;
+        }
+        /* Multi-column sub-cards: airy grid gaps, taller padding, Swiss-grid bottom alignment */
+        #academyLessonContent .grid {
+            gap: 1.25rem !important;
+            margin-top: 1.25rem !important;
+        }
+        /* Prevent 4-column dense micro-strips inside 8-col viewport: use clean 2x2 grid */
+        #academyLessonContent .grid.md\:grid-cols-4 {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+        @media (max-width: 640px) {
+            #academyLessonContent .grid.md\:grid-cols-4 {
+                grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+            }
+        }
+        #academyLessonContent .grid > div[class*="rounded-"] {
+            padding: 1.35rem 1.45rem !important;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+        #academyLessonContent .grid > div[class*="rounded-"] > * {
+            margin-top: 0 !important;
+        }
+        /* Bump cramped 11px/12px descriptions inside sub-cards to readable 13.5px with airy leading */
+        #academyLessonContent .grid > div[class*="rounded-"] > div.text-xs,
+        #academyLessonContent .grid > div[class*="rounded-"] > div.text-\[11px\],
+        #academyLessonContent .grid > div[class*="rounded-"] > p {
+            font-size: 13.5px !important;
+            line-height: 1.75 !important;
+            color: #475569;
+        }
+        #academyLessonContent .grid > div[class*="rounded-"] > div.font-bold {
+            font-size: 13px !important;
+            line-height: 1.45 !important;
+            letter-spacing: 0.01em;
+            color: #0f172a;
+        }
+        /* Keep status dots crisp circles aligned with first line of wrapped titles */
+        #academyLessonContent .grid .rounded-full {
+            flex-shrink: 0 !important;
+        }
+        #academyLessonContent .grid > div[class*="rounded-"] > div.font-bold.flex {
+            align-items: flex-start !important;
+            gap: 0.5rem !important;
+        }
+        #academyLessonContent .grid > div[class*="rounded-"] > div.font-bold.flex > span.rounded-full {
+            margin-top: 0.32rem;
+        }
+        /* Align bottom formula / metric pill evenly across cards in a row */
+        #academyLessonContent .grid > div[class*="rounded-"] > div.font-mono:last-child {
+            margin-top: auto !important;
+            padding: 0.65rem 0.85rem !important;
+            font-size: 12px !important;
+            line-height: 1.55 !important;
+            border-radius: 0.5rem;
+        }
+        /* Spec / Reference Table Containers */
+        #academyLessonContent div:has(> .overflow-x-auto > table) {
+            padding: 1.5rem 1.65rem !important;
+            margin-top: 1.5rem !important;
+            border-radius: 0.875rem !important;
         }
         #academyLessonContent table {
             border-collapse: collapse;
-            font-size: 13px;
+            width: 100%;
+            font-size: 13.5px !important;
         }
         #academyLessonContent th {
             font-weight: 600;
-            letter-spacing: 0.01em;
+            font-size: 11.5px !important;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b !important;
+            padding: 0.85rem 1rem !important;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0 !important;
+        }
+        #academyLessonContent td {
+            padding: 1rem 1rem !important;
+            font-size: 13.5px !important;
+            line-height: 1.68 !important;
+            vertical-align: top;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        #academyLessonContent tr:last-child td {
+            border-bottom: none;
+        }
+        /* Keep wide 13-column data exam table horizontally scannable */
+        #academyLessonContent table.min-w-\[880px\] th,
+        #academyLessonContent table.min-w-\[880px\] td {
+            padding: 0.75rem 0.65rem !important;
+            font-size: 12.5px !important;
+        }
+        /* Practice SOP step cards */
+        #academyLessonContent .ua-sop-step {
+            padding: 1.35rem 1.5rem !important;
+        }
+        #academyLessonContent .ua-sop-step .ua-sop-action {
+            font-size: 14px !important;
+            line-height: 1.78 !important;
+        }
+        /* Compact In-Page Quick Jump TOC Bar */
+        .ua-lesson-toc {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 1.15rem;
+            border-radius: 0.875rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        .ua-lesson-toc-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.7rem;
+            border-radius: 0.5rem;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.3;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .ua-lesson-toc-btn:hover {
+            border-color: #6366f1;
+            color: #4338ca;
+            background: #eef2ff;
         }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #f8fafc; border-radius: 9999px; }
@@ -341,14 +554,14 @@
                     </div>
 
                     <!-- Right: Enterprise Main Lesson Viewport (Col 8) -->
-                    <div class="lg:col-span-8 bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs">
+                    <div class="lg:col-span-8 bg-white border border-slate-200/80 rounded-2xl p-7 sm:p-10 lg:p-11 space-y-8 shadow-xs">
                         <!-- Lesson Header -->
-                        <div id="academyLessonHeader" class="border-b border-slate-100 pb-5 space-y-3">
+                        <div id="academyLessonHeader" class="border-b border-slate-100 pb-7 space-y-4">
                             <!-- Loaded dynamically via JS -->
                         </div>
 
                         <!-- Lesson Body Content (6 Pedagogical Blocks) -->
-                        <div id="academyLessonContent" class="space-y-6 text-sm text-slate-800 leading-relaxed">
+                        <div id="academyLessonContent" class="space-y-8 text-[15px] text-slate-700 leading-relaxed">
                             <!-- Loaded dynamically via JS -->
                         </div>
 
@@ -4452,7 +4665,7 @@
                     <span>🧪</span> <span>Play Console A/B Test</span>
                 </button>
                 <button onclick="setLabTab('simulator')" id="btnLabTab-simulator" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 cursor-pointer flex items-center gap-1.5">
-                    <span>📊</span> <span>Mô Phỏng Chỉ Số UA</span>
+                    <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg> <span>Mô Phỏng Chỉ Số UA</span>
                 </button>
                 <button onclick="setLabTab('spy')" id="btnLabTab-spy" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer flex items-center gap-1.5">
                     <span>🕵️</span> <span>Creative Spy Intel</span>
@@ -4727,7 +4940,7 @@
             <!-- Modal Body -->
             <div class="p-5 overflow-y-auto space-y-4 custom-scrollbar text-xs sm:text-sm text-slate-800 leading-relaxed flex-1">
                 <!-- Meta banner -->
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="ua-sop-step p-5 rounded-xl bg-slate-50/80 border border-slate-200 space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="text-xs font-bold text-slate-900 uppercase flex items-center gap-1.5">
                             <span>📦 TÊN SẢN PHẨM PORTFOLIO:</span>
@@ -12338,6 +12551,67 @@ function selectAcademyLesson(lessonId) {
     }
 }
 
+
+function enhanceLessonReadability(contentEl) {
+    if (!contentEl) return;
+
+    // 1. Clean stray decorative emojis in lesson headings/titles for crisp documentation aesthetic
+    const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu;
+    contentEl.querySelectorAll('h3, h4, .font-bold.uppercase, .font-bold.text-xs').forEach(el => {
+        el.childNodes.forEach(node => {
+            if (node.nodeType === 3 && emojiRe.test(node.nodeValue)) {
+                node.nodeValue = node.nodeValue.replace(emojiRe, '').replace(/^\s+/, '');
+            } else if (node.nodeType === 1 && node.tagName === 'SPAN' && node.children.length === 0) {
+                const raw = node.textContent || '';
+                const cleaned = raw.replace(emojiRe, '').trim();
+                if (raw.trim() && !cleaned) {
+                    node.style.display = 'none';
+                } else if (cleaned !== raw.trim()) {
+                    node.textContent = cleaned;
+                }
+            }
+        });
+    });
+
+    // 2. Auto-build Quick Jump Table of Contents for multi-section theory lessons
+    const tocSlot = contentEl.querySelector('#uaLessonTocSlot');
+    const bodyEl = contentEl.querySelector('.ua-lesson-body');
+    if (tocSlot && bodyEl) {
+        const headings = Array.from(bodyEl.querySelectorAll('h4'));
+        if (headings.length >= 3) {
+            const itemsHtml = headings.map((h, i) => {
+                const sectionCard = h.closest('.rounded-2xl, .rounded-xl') || h;
+                const secId = 'ua-sec-' + i;
+                sectionCard.id = secId;
+                sectionCard.style.scrollMarginTop = '115px';
+                const badgeEl = h.previousElementSibling;
+                const roman = (badgeEl && badgeEl.textContent.trim().length <= 4) ? badgeEl.textContent.trim() : String(i + 1);
+                let shortTitle = (h.textContent || '').replace(/\s+/g, ' ').trim();
+                // Keep concise readable label (split before colon/dash/parens if very long)
+                if (shortTitle.length > 42) {
+                    shortTitle = shortTitle.split(/\s[-–—:(]\s*/)[0].trim();
+                }
+                if (shortTitle.length > 44) {
+                    shortTitle = shortTitle.slice(0, 42).trim() + '…';
+                }
+                return `<button type="button" class="ua-lesson-toc-btn" onclick="document.getElementById('${secId}')?.scrollIntoView({behavior:'smooth',block:'start'})">
+                    <span class="text-[10px] font-mono font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">${roman}</span>
+                    <span>${shortTitle}</span>
+                </button>`;
+            }).join('');
+
+            tocSlot.className = 'ua-lesson-toc';
+            tocSlot.innerHTML = `
+                <span class="text-[11px] font-mono font-semibold text-slate-500 uppercase tracking-wider mr-1">Mục lục bài học:</span>
+                ${itemsHtml}
+            `;
+        } else {
+            tocSlot.className = 'hidden';
+            tocSlot.innerHTML = '';
+        }
+    }
+}
+
 function renderAcademyLesson(lessonId) {
     const l = ACADEMY_LESSONS[lessonId] || ACADEMY_LESSONS['0.1'] || ACADEMY_LESSONS['1.1'];
     const p = LESSON_PEDAGOGY[lessonId] || LESSON_PEDAGOGY['1.1'];
@@ -12359,25 +12633,25 @@ function renderAcademyLesson(lessonId) {
                     <div class="flex flex-wrap items-center justify-between gap-2.5">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-300 font-extrabold text-xs flex items-center gap-1.5 shadow-2xs">
-                                <span>🎯 BÀI TEST THỰC HÀNH & MÔ PHỎNG ĐÁNH GIÁ CUỐI CHƯƠNG</span>
+                                <span>BÀI TEST THỰC HÀNH &amp; ĐÁNH GIÁ CUỐI CHƯƠNG</span>
                             </span>
                             <span class="px-2.5 py-1 rounded-md ${isFresher ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-blue-50 text-blue-800 border border-blue-200'} font-bold text-xs">
                                 ${exam ? exam.levelBadge : 'Cấp Độ Tiêu Chuẩn'}
                             </span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-medium">⏱️ ${l.time || '15-20 phút'}</span>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-medium">${l.time || '15-20 phút'}</span>
                             <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-800 font-semibold shadow-xs">+${l.xp || 250} XP</span>
                             ${isDone ? 
                                 '<span class="text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold flex items-center gap-1">✓ ĐÃ ĐẠT CHUẨN</span>' : 
-                                '<span class="text-xs font-mono px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-bold flex items-center gap-1">⏳ ĐANG THỰC HIỆN</span>'}
+                                '<span class="text-xs font-mono px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-bold flex items-center gap-1">Đang thực hiện</span>'}
                         </div>
                     </div>
 
                     <div>
                         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">${l.title}</h2>
                         <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-                            <div>🎯 <b>Mục tiêu kiểm định:</b> <span class="font-bold text-indigo-700">Đánh giá chuẩn năng lực làm việc thực tế tại Studio</span></div>
+                            <div><b>Mục tiêu kiểm định:</b> <span class="font-bold text-indigo-700">Đánh giá chuẩn năng lực làm việc thực tế tại Studio</span></div>
                             <div><b>Chứng chỉ:</b> <span class="font-bold text-amber-800">${exam ? exam.certificateName : 'Certified UA Milestone'}</span></div>
                         </div>
                     </div>
@@ -12471,7 +12745,7 @@ function renderAcademyLesson(lessonId) {
                     <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 border border-slate-800 text-white space-y-3.5 shadow-md">
                         <div class="flex items-center justify-between border-b border-slate-700/80 pb-3">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-black text-sm">📋</span>
+                                <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg></span>
                                 <h3 class="text-xs sm:text-sm font-bold text-amber-300 uppercase tracking-wide">BỐI CẢNH TÁC CHIẾN THỰC TẾ TẠI STUDIO (SCENARIO BRIEFING)</h3>
                             </div>
                             <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30 font-bold">REAL STUDIO DATA</span>
@@ -12486,7 +12760,7 @@ function renderAcademyLesson(lessonId) {
                     <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-3 shadow-2xs">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
                             <h4 class="font-bold text-xs text-slate-900 uppercase tracking-wide flex items-center gap-2">
-                                <span>📊</span>
+                                <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
                                 <span>BẢNG DỮ LIỆU HIỆU QUẢ 7 NGÀY (4 CHIẾN DỊCH THỰC TẾ)</span>
                             </h4>
                             <span class="text-[10px] font-mono text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded font-bold">⇄ Cuộn ngang để xem đủ 13 cột số liệu</span>
@@ -12574,8 +12848,11 @@ function renderAcademyLesson(lessonId) {
                         ` : ''}
                     </div>
 
+                    <!-- MỤC LỤC NHANH (AUTO-GENERATED) -->
+                    <div id="uaLessonTocSlot" class="hidden"></div>
+
                     <!-- KHỐI 2: GIÁO TRÌNH BÀI BẢN (CHI TIẾT TỪNG PHẦN) -->
-                    <div class="space-y-4">
+                    <div class="ua-lesson-body">
                         ${l.contentHtml}
                     </div>
 
@@ -12612,7 +12889,7 @@ function renderAcademyLesson(lessonId) {
                         <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-800/60 space-y-2.5">
                             <div class="flex items-center justify-between">
                                 <div class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                                    <span>🎯 TIÊU CHUẨN TRẢ LỜI GHI ĐIỂM TUYỆT ĐỐI (RUBRIC & MODEL ANSWER):</span>
+                                    <span>Tiêu chuẩn trả lời ghi điểm tuyệt đối (Rubric &amp; Model Answer)</span>
                                 </div>
                                 <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-200 border border-emerald-700/50">CHUẨN STUDIO</span>
                             </div>
@@ -12634,13 +12911,13 @@ function renderAcademyLesson(lessonId) {
                             <div class="flex items-center gap-2">
                                 <span class="w-6 h-6 rounded-md bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-xs">1</span>
                                 <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                                    📥 ĐẦU VÀO LÝ THUYẾT LÀ GÌ? (Kiến Thức Tiền Đề Cần Biết)
+                                    Đầu vào lý thuyết &amp; Kiến thức tiền đề
                                 </h4>
                             </div>
                             <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white text-slate-600 border border-slate-200 font-semibold">PREREQUISITES</span>
                         </div>
                         <div class="p-3.5 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
-                            💡 ${p.prereq}
+                            ${p.prereq}
                         </div>
                     </div>
 
@@ -12650,18 +12927,18 @@ function renderAcademyLesson(lessonId) {
                             <div class="flex items-center gap-2">
                                 <span class="w-6 h-6 rounded-md bg-amber-100 text-amber-900 flex items-center justify-center font-bold text-xs">2</span>
                                 <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                                    📚 HỌC CÁI GÌ? (Kiến Thức Cốt Lõi & Bóc Tách Chuyên Sâu)
+                                    Kiến thức cốt lõi &amp; Phân tích chuyên sâu
                                 </h4>
                             </div>
                             <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold">CORE THEORY</span>
                         </div>
 
                         <div class="p-3.5 rounded-lg bg-amber-50/50 border border-amber-200 text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">
-                            ⭐ <b>Điểm mấu chốt bạn sẽ nắm được:</b> ${p.coreSummary}
+                            <b>Điểm mấu chốt:</b> ${p.coreSummary}
                         </div>
 
                         <!-- Detailed Content HTML -->
-                        <div class="pt-1">
+                        <div class="pt-2 ua-lesson-body">
                             ${l.contentHtml}
                         </div>
                     </div>
@@ -12680,14 +12957,14 @@ function renderAcademyLesson(lessonId) {
                                 </div>
                             </div>
                             <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200 font-bold">
-                                🛠️ CÔNG CỤ: ${p.practicalSop ? p.practicalSop.toolsNeeded : p.toolName}
+                                Công cụ: ${p.practicalSop ? p.practicalSop.toolsNeeded : p.toolName}
                             </span>
                         </div>
 
                         ${p.practicalSop ? `
                             <!-- Objective Banner -->
                             <div class="p-3.5 rounded-lg bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-950 font-medium leading-relaxed flex items-start gap-2">
-                                <span class="text-emerald-700 font-black text-sm">🎯</span>
+                                <svg class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
                                 <div><b>MỤC TIÊU CÔNG VIỆC:</b> ${p.practicalSop.objective}</div>
                             </div>
 
@@ -12702,7 +12979,7 @@ function renderAcademyLesson(lessonId) {
                                             </span>
                                             <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white text-emerald-700 border border-emerald-200 font-bold">THAO TÁC</span>
                                         </div>
-                                        <div class="text-xs text-slate-700 pl-7 leading-relaxed font-normal">
+                                        <div class="ua-sop-action text-sm text-slate-700 pl-7 leading-relaxed font-normal">
                                             ${st.action}
                                         </div>
                                         ${st.codeSnippet ? `
@@ -12856,6 +13133,10 @@ function renderAcademyLesson(lessonId) {
     if (missionEl) missionEl.classList.add('hidden');
 
     // 3. Render Multi-Question Assessment Engine (or Milestone Exam Questions)
+        if (contentEl && typeof enhanceLessonReadability === 'function') {
+        enhanceLessonReadability(contentEl);
+    }
+
     renderLessonQuizCard(lessonId);
 
     // Auto-render interactive simulator in lesson 0.3
@@ -14713,7 +14994,7 @@ function renderStudioStage6View(container, data) {
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
                     <div class="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800 text-xs">
                         <button onclick="setStage6ViewMode('matrix')" class="px-3.5 py-1.5 rounded-lg font-bold transition ${currentStage6ViewMode === 'matrix' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'} cursor-pointer flex items-center gap-1.5">
-                            <span>📊</span> <span>Bảng Ma Trận Lộ Trình (Google Sheet Model)</span>
+                            <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg> <span>Bảng Ma Trận Lộ Trình (Google Sheet Model)</span>
                         </button>
                         <button onclick="setStage6ViewMode('cards')" class="px-3.5 py-1.5 rounded-lg font-bold transition ${currentStage6ViewMode === 'cards' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'} cursor-pointer flex items-center gap-1.5">
                             <span>📑</span> <span>Thẻ Chi Tiết Từng Tuần (Task & SOP)</span>
