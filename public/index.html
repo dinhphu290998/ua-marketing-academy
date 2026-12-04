@@ -5046,9 +5046,13 @@ var lessonQuizSession = (typeof lessonQuizSession !== 'undefined') ? lessonQuizS
 
         window.addEventListener('DOMContentLoaded', fetchHistoryStats);
 
+        function getAsoApiBase() {
+            return window.location.pathname.startsWith('/ua-marketing-course') ? '/ua-marketing-course' : '';
+        }
+
         async function fetchHistoryStats() {
             try {
-                const res = await fetch('/api/v1/history-stats');
+                const res = await fetch(`${getAsoApiBase()}/api/v1/history-stats`);
                 const data = await res.json();
                 document.getElementById('seenHistoryCount').innerText = data.total_seen || 0;
             } catch (e) {}
@@ -5094,7 +5098,7 @@ var lessonQuizSession = (typeof lessonQuizSession !== 'undefined') ? lessonQuizS
             showLoading(true, loadTitle, loadDesc);
 
             try {
-                const response = await fetch('/api/v1/auto-discover', {
+                const response = await fetch(`${getAsoApiBase()}/api/v1/auto-discover`, {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
                     body: JSON.stringify({ 
@@ -5183,7 +5187,7 @@ var lessonQuizSession = (typeof lessonQuizSession !== 'undefined') ? lessonQuizS
             }
 
             try {
-                const res = await fetch('/api/v1/clear-history', { method: 'POST' });
+                const res = await fetch(`${getAsoApiBase()}/api/v1/clear-history`, { method: 'POST' });
                 const data = await res.json();
                 alert(data.message || "Đã xóa lịch sử!");
                 fetchHistoryStats();

@@ -1,6 +1,9 @@
 {
   "name": "ua-marketing-academy",
   "rewrites": [
+    { "source": "/ua-marketing-course/api/(.*)", "destination": "/api/index.py" },
+    { "source": "/ua-marketing-course/(.*)", "destination": "/index.html" },
+    { "source": "/ua-marketing-course", "destination": "/index.html" },
     { "source": "/api/(.*)", "destination": "/api/index.py" }
   ]
 }
